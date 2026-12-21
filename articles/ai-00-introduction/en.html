@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Introduction to AI · Ahmed Attia</title>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+
+<header>
+  <h1>Introduction to AI</h1>
+  <p>by Ahmed Attia (MrLimbo) · January 2025 · English translation of the <a href="./">Arabic original</a></p>
+</header>
+
+<main class="article">
+<p>Right now, most people literally don't understand AI. The overblown promises and estimates around it, plus the misinformation that surrounds it, make it easy to misunderstand what it can really do and where its limits are. That has already started to produce negative results instead of the expected benefits.</p>
+<p>But this isn't the first time we've seen this happen in tech! Here are two well-known examples:</p>
+<p><b>The dot-com boom (.com)</b><br/>
+During the dot-com era there was huge excitement about the internet's power to transform industries. Companies with vague or unrealistic business plans got massive investment just for having ".com" in their name. Many people and organizations didn't really understand how the internet worked or what its practical limits were, which led to inflated expectations and, later, a market crash.</p>
+<img alt="Screenshot" loading="lazy" src="img-01.png"/>
+<p><b>The early days of electricity</b><br/>
+When electricity first appeared, people saw it as something almost magical. There were huge predictions about its uses. Some came true, like lighting and power grids, and some were completely unrealistic, like electric clothing or self-sustaining devices that power themselves.</p>
+<img alt="Illustration" loading="lazy" src="img-02.jpg"/>
+<p>In the same way, AI today is seen as a mysterious force that can "solve everything", with people overestimating what it can do or assuming it's far smarter than humans.</p>
+<p>Countries and companies see AI as a tool for dominance and innovation, but much of the public fascination is about science-fiction ideas, rather than the basic technical details it was built on in the first place, like machine learning or neural networks.</p>
+<p>We also can't ignore the fear and the optimism everyone has about jobs, the end of humanity, and so on. So let's take a step back and make things clear.</p>
+<h2>Solving the mystery: what is AI?</h2>
+<p>God created humans with a mind and the ability to think, which let them build tools that help them in life.</p>
+<p>So humans built machines and robots to make physical work easier. For example: building cars in factories.</p>
+<p>And they used computers and programming for problems that take a lot of time and are usually boring, but are easy to solve with code. For example, writing the numbers from 1 to 1,000 takes time by hand, but in code it's just:</p>
+<pre dir="ltr"><code>Python:
+for i in range(1, 1001):
+    print(i)</code></pre>
+<p>And they built <b>artificial intelligence</b> for tasks that need "<b>intelligence</b>", or thinking similar to human thinking.</p>
+<p>AI can be split into two main types:</p>
+<p><b>Narrow AI:</b><br/>
+This kind of AI is built to do one task, or a specific set of tasks. It's the most common kind today and includes things like voice assistants (Siri or Alexa), web search engines, and recommendation systems on platforms like Netflix or Amazon.</p>
+<p><b>General AI:</b><br/>
+This is a long-term goal of the field: systems that can learn and adapt to any complex task the way humans do. It's still far from being achieved.</p>
+<p>AI relies on a few key techniques:</p>
+<ul>
+<li><b>Machine learning</b></li>
+<li><b>Neural networks</b></li>
+<li><b>Deep learning</b></li>
+</ul>
+<img alt="Screenshot" loading="lazy" src="img-03.png"/>
+<h2>Machine learning</h2>
+<p>A branch of AI that uses algorithms that let systems learn and improve from the data they're given, without being explicitly programmed.</p>
+<p><b>Example: a spam detection system</b></p>
+<p><b>Collecting data:</b><br/>
+First, we collect a large set of emails that are labeled as spam or as normal mail, known as "ham". This data includes the message text, the headers, the attachments and even the words used in the message.</p>
+<p><b>First, preparing the data:</b><br/>
+The messages are analyzed to extract usable features, such as:</p>
+<ul>
+<li>How many times the word "free" appears.</li>
+<li>Suspicious links, or subject lines with words like "win" or "special offer".</li>
+<li>When the message was sent.</li>
+<li>The number of spelling mistakes, or an informal style.</li>
+</ul>
+<p><b>Second, training:</b><br/>
+The collected data is used to train a machine learning model with an algorithm. The model learns to tell normal mail from spam based on the extracted features.</p>
+<p>For example: if messages with words like "special offer" or "free" are usually labeled spam, the model learns that these words probably point to spam.</p>
+<p><b>Third, testing:</b><br/>
+After training the model on one dataset, we test it on another dataset that was never used during training, to see how accurately it classifies messages.</p>
+<p><b>Fourth, improving the model:</b><br/>
+Based on the test results, we adjust the algorithm or add new features to improve performance.</p>
+<p><b>Fifth, deployment:</b><br/>
+Once trained, the model is used in the system to detect spam in real time. When a new message arrives, the model labels it "spam" or "normal" based on what it learned.</p>
+<p><b>Sixth, continuous learning:</b> the model is updated over time with new messages that users label by hand (or through an automatic rating system). This lets the system adapt to new spam patterns.</p>
+<p><b>Adapting to new tricks:</b> just like attacks get more advanced, the model can learn to handle spam that uses new techniques, such as playing with the writing style or hiding content.</p>
+<p><b>Summary of this example:</b><br/>
+Here, machine learning lets the system decide whether a message is spam or normal mail based on patterns and features it learned from past data. Over time, the model gets more accurate thanks to the constant updates that new data brings.</p>
+<h2>Artificial neural networks</h2>
+<p>They're designed to imitate the way the human brain processes information. They're used in things like speech and image recognition.</p>
+<p><b>Example: image recognition with an artificial neural network</b></p>
+<p>Let's take a practical example: <b>recognizing handwritten digits with an artificial neural network</b>.</p>
+<p><b>First, collecting data:</b><br/>
+The system needs a set of images of handwritten digits. One of the best-known datasets for this is <b>MNIST</b>, which has 70,000 images of handwritten digits from 0 to 9.</p>
+<p><b>Second, preparing the data:</b><br/>
+The images are turned into a form the network can understand, usually numbers (for example, turning each image into a matrix of numbers that represent the brightness of each pixel). Then the data is split in two: training and testing. The training data is used to train the network, and the test data is used to measure the model's accuracy.</p>
+<p><b>Third, building the network's structure:</b><br/>
+The network is made of several layers, which we'll explain in detail in lesson three:</p>
+<img alt="Screenshot" loading="lazy" src="img-04.png"/>
+<p><b>Fourth, training:</b><br/>
+The network is trained with the <b>backpropagation</b> algorithm, a learning algorithm used to adjust the weights between neurons.</p>
+<p><b>How does training work?</b></p>
+<ul>
+<li>The images are passed through the network.</li>
+<li>At the end, the network predicts which digit it thinks is in the image.</li>
+<li>The prediction is compared with the correct label (known from the data).</li>
+<li>The error is calculated from the difference between the prediction and the correct value.</li>
+<li>Then the algorithm adjusts the weights between the neurons to reduce that error in the future.</li>
+</ul>
+<p><b>Fifth, testing:</b><br/>
+After training, the network is tested on data it never saw during training (the test data) to check how accurately it recognizes digits.</p>
+<p><b>Sixth, improving the model:</b><br/>
+Based on the test results, the model may need improvements. We can change the network's structure (for example, add or remove hidden layers) or use techniques like <b>regularization</b> to avoid overfitting. Overfitting means that instead of understanding the digits, the model memorizes them: it learned the answers by heart without understanding them.</p>
+<p><b>Seventh, deployment:</b><br/>
+Once the model is trained and improved, it can recognize new handwritten digits. For example, if a user writes the digit "5" on a touch screen, the network analyzes the image and predicts which digit was written.</p>
+<p><b>What happens next? Continuous learning and adapting to new data:</b><br/>
+Over time, the model can be improved with new data: digits handwritten by different people or in different conditions. That makes the network more accurate at recognizing many styles of handwriting.</p>
+<p><b>Summary:</b><br/>
+In this example, an artificial neural network is used to recognize handwritten digits. The network learns to tell digits apart by analyzing images and training on data with many examples. Bit by bit, it gets better at predicting the right digit thanks to deep learning from the data.</p>
+<h2>Deep learning</h2>
+<p>This is where most of the apps and tools we use today live, and it's also the reason for the hype we talked about. In the coming lessons we'll learn to build these applications from scratch, up to applications we can use in information security.</p>
+<p>Here are a few examples:</p>
+<ul>
+<li>Google's search engine, which decides which pages matter most in the search results and shows them first.</li>
+<li>Image recognition, like the face recognition in smartphones, such as Face ID on Apple devices.</li>
+<li>Predicting stock market trends or the weather.</li>
+<li>Generating images from text: pictures, paintings and art made by AI, like the images from tools such as DALL·E.</li>
+<li>Chatbots like OpenAI's GPT, which understand human language.</li>
+<li>Medicine: using pre-trained models to analyze medical images, such as finding tumors in X-rays.</li>
+<li>Self-driving cars, for perception and decision making: Tesla's self-driving cars use deep learning to navigate and avoid obstacles while driving.</li>
+</ul>
+<p>We'll learn to build our own applications, including ones related to information security, such as a model that analyzes files and recognizes whether they're malicious or not.</p>
+</main>
+
+<footer>
+  <a href="../../">HOME</a> • <a href="../../#articles">ARTICLES</a> • <a href="https://nakerah.net/community/resources/00-introduction-to-ai-%D9%85%D9%82%D8%AF%D9%85%D8%A9-%D8%B9%D9%86-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A.268/">ORIGINAL ON NAKERAH</a>
+</footer>
+
+</body>
+</html>

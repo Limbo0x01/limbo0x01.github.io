@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Machine learning: spam detection · Ahmed Attia</title>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+
+<header>
+  <h1>Machine learning: spam detection</h1>
+  <p>by Ahmed Attia (MrLimbo) · January 2025 · English translation of the <a href="./">Arabic original</a></p>
+</header>
+
+<main class="article">
+<p>We already agreed that <b>machine learning</b> is a branch of AI that uses algorithms that let systems learn and improve from the data they're given, without being explicitly programmed.</p>
+<p><b>And we took an example: a spam detection system.</b></p>
+<p>Since that's a direct application in cybersecurity, we'll build one from scratch and see how well it does.</p>
+<p><b>Goal:</b><br/>
+Build a system that decides whether an incoming message is malicious (spam) or not.</p>
+<p><b>Steps:</b><br/>
+Collect the data we need: a large number of messages already labeled as malicious or harmless. We can train the system to check SMS or even email.</p>
+<p>We'll use Python with a few ready-made libraries. Of course we could do it in plain Python, but we don't want to reinvent the wheel.</p>
+<p>So let's start. First, install a few libraries we need for Python 3.11:</p>
+<pre dir="ltr"><code>pip install pandas scikit-learn nltk numpy</code></pre>
+<h2>1. Data Collection and Preprocessing</h2>
+<p>As we agreed, the first step is to collect the data we'll train the AI on. Naturally that's a large number of messages, and they're labeled: SPAM, or normal harmless messages, HAM.</p>
+<p>Here's an example of some messages we can work with. You can download them from <a href="https://www.kaggle.com/datasets/uciml/sms-spam-collection-dataset">here</a>.</p>
+<img alt="Screenshot" loading="lazy" src="img-01.png"/>
+<p>This dataset usually has two columns:</p>
+<ul>
+<li><code>v1</code> holds the message's label (SPAM or HAM).</li>
+<li><code>v2</code> holds the message text itself.</li>
+</ul>
+<pre dir="ltr"><code>import pandas as pd
+import numpy as np
+
+# Load the SMS Spam Collection dataset (CSV file)
+data = pd.read_csv('spam.csv', encoding='latin-1')
+
+# Display the first few rows of the dataset
+print(data.head())</code></pre>
+<p>This is what the file looks like in Python.</p>
+<img alt="Screenshot" loading="lazy" src="img-02.png"/>
+<h2>2. Text Preprocessing</h2>
+<p>Before training the model, you need to process these messages first, because they're usually not all clean, and the quality of the input data matters more than its quantity. Always remember: garbage in, garbage out.</p>
+<ul>
+<li>We'll convert all our messages to lowercase, to keep training accurate and consistent.</li>
+<li>We'll remove non-alphabetic characters.</li>
+<li>We'll also remove common words we don't want, because they add little to the context, like "the", "is", "in", "and", "of", "on" and so on. These are called stopwords.</li>
+</ul>
+<pre dir="ltr"><code>import re
+import nltk
+from nltk.corpus import stopwords
+from nltk.stem import PorterStemmer
+
+# Download the stopwords corpus
+#nltk.download('stopwords')
+
+# Initialize the stemmer
+stemmer = PorterStemmer()
+
+# Preprocessing function
+def preprocess_text(text):
+    # Convert text to lowercase
+    text = text.lower()
+    # Remove non-alphabetic characters (keep spaces)
+    text = re.sub(r'[^a-zA-Z\s]', '', text)
+    # Tokenize the text
+    words = text.split()
+    # Remove stopwords and stem the words
+    words = [stemmer.stem(word) for word in words if word not in stopwords.words('english')]
+    return ' '.join(words)
+
+# Apply the preprocessing function to the messages
+data['v2'] = data['v2'].apply(preprocess_text)
+
+# Display the cleaned data
+print(data.head())</code></pre>
+<p>As you can see in the pictures, the messages are now clearly cleaned up.</p>
+<p>Before processing:</p>
+<img alt="Screenshot" loading="lazy" src="img-03.png"/>
+<p>After processing:</p>
+<img alt="Screenshot" loading="lazy" src="img-04.png"/>
+<h2>3. Feature Extraction</h2>
+<p>When we work with text in machine learning models, we have to turn the text into numbers, because these models work with and understand numbers, not text. Two widely used tools from scikit-learn for this are CountVectorizer and TfidfVectorizer. scikit-learn is an open-source machine learning library for Python. It gives you simple, effective tools for extracting and analyzing data, and it's built on well-known Python libraries like NumPy. We already agreed to use these libraries because they're easy to work with.</p>
+<p>First, let's take a quick look at the idea of turning text into numbers.</p>
+<pre dir="ltr"><code>from sklearn.feature_extraction.text import TfidfVectorizer
+
+# Sample messages
+messages = ["Congratulations! You've won a prize.", "Hi, how are you?"]
+# Convert text to numerical features
+
+vectorizer = TfidfVectorizer()
+X = vectorizer.fit_transform(messages)
+print(X.toarray())  # Transformed text features</code></pre>
+<img alt="Screenshot" loading="lazy" src="img-05.png"/>
+<p>This code uses sklearn, a popular open-source Python library for machine learning, built on libraries like NumPy, SciPy and Matplotlib. It gives you simple, effective tools for analyzing data and working with models, which makes it one of the favorite libraries in machine learning.</p>
+<p>You'll notice this code turns the two texts into numbers. But how, and why?</p>
+<p>We have two rows, one for each of the two sentences:</p>
+<ul>
+<li>"Congratulations! You've won a prize."</li>
+<li>"Hi, how are you?"</li>
+</ul>
+<p>As for the columns: each column matches one distinct word, or let's call it a token, that sklearn identified.</p>
+<p>The values are a score for that word in the input line. The higher the value, the more weight and meaning the word carries in the document compared with the other words.</p>
+<p>An example:</p>
+<p><b>Sentence:</b> "The <b>little</b> child went out to the garden to play and have fun."</p>
+<ul>
+<li>Remove the word "garden" and the meaning suffers: "The <b>little</b> child went out to the to play and have fun."</li>
+<li>Remove the word "<b>little</b>" and the meaning stays clear: "The child went out to the garden to play and have fun."</li>
+</ul>
+<p><b>Sentence:</b> "The big tree in the garden gives wide shade."</p>
+<ul>
+<li>Remove the word "tree" and the meaning suffers: "The big in the garden gives wide shade."</li>
+<li>Remove the word "<b>big</b>" and the meaning stays clear: "The tree in the garden gives wide shade."</li>
+</ul>
+<p>So here the library gives each word a number and a value based on the word, its position in the sentence and its importance.</p>
+<pre dir="ltr"><code>from sklearn.feature_extraction.text import TfidfVectorizer
+
+# Convert text to numerical features using TF-IDF
+vectorizer = TfidfVectorizer(max_features=5000)  # Limit to top 5000 features
+X = vectorizer.fit_transform(data['v2']).toarray()
+
+# Labels: spam or ham
+y = data['v1'].map({'ham': 0, 'spam': 1}).values</code></pre>
+<p>As you can see, spam is marked with 1 and normal messages with 0.</p>
+<h2>4. Model Training</h2>
+<p>Next, we can train the machine learning model. We'll use a popular algorithm, Naive Bayes. You could also use other algorithms like Logistic Regression or SVM.</p>
+<pre dir="ltr"><code>from sklearn.model_selection import train_test_split
+from sklearn.naive_bayes import MultinomialNB
+from sklearn.metrics import accuracy_score, confusion_matrix, classification_report
+
+# Split data into training and testing sets
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+# Train the Naive Bayes model
+model = MultinomialNB()
+model.fit(X_train, y_train)
+
+
+
+from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score
+
+# Predict the test set
+y_pred = model.predict(X_test)</code></pre>
+<p>Now that we've trained the model, we need to do two more things: first, find out how accurate and effective it is, and second, try it out to make sure.</p>
+<h2>5. Evaluate the Model</h2>
+<p>Evaluating a machine learning model is essential to understand how well it performs. Here are the main steps to evaluate our spam detection model:</p>
+<pre dir="ltr"><code># Calculate evaluation metrics
+accuracy = accuracy_score(y_test, y_pred)
+precision = precision_score(y_test, y_pred)
+recall = recall_score(y_test, y_pred)
+f1 = f1_score(y_test, y_pred)
+
+print("Model Evaluation Metrics:")
+print(f"Accuracy: {accuracy:.2f}")
+print(f"Precision: {precision:.2f}")
+print(f"Recall: {recall:.2f}")
+print(f"F1-Score: {f1:.2f}")
+
+
+
+from sklearn.metrics import classification_report
+
+#Generate classification report
+report = classification_report(y_test, y_pred, target_names=["Ham", "Spam"])
+print(report)</code></pre>
+<img alt="Screenshot" loading="lazy" src="img-06.png"/>
+<p>These are the numbers my model gave me. Let's go through them in detail.</p>
+<p><b>True Positives (TP): 170 (Spam messages correctly classified as spam)<br/>
+True Negatives (TN): 950 (Ham messages correctly classified as ham)<br/>
+False Positives (FP): 20 (Ham messages incorrectly classified as spam)<br/>
+False Negatives (FN): 10 (Spam messages incorrectly classified as ham)</b></p>
+<p><b>The metrics you need to know:</b></p>
+<p><b>Accuracy</b> measures the percentage of messages classified correctly (whether spam or ham).</p>
+<p>So if the accuracy is 0.97, the model classifies 97% of all messages correctly.</p>
+<p>Say it flagged 170 messages as spam and was right, and also called 950 messages harmless and was right again. And say it wrongly flagged 20 messages as spam when they were normal, and, the other way round, let 10 spam messages through as harmless :D</p>
+<p>Then accuracy is "total correct guesses" / "total messages":<br/>
+170+950 / (170+950+20+10) = 0.97</p>
+<p><b>Precision</b> measures how many of the messages predicted as spam really are spam.</p>
+<p>Every message it called spam really was spam. That means when it got ham, it never called it spam.</p>
+<p>But the opposite can happen: it can take spam and classify it as ham.</p>
+<p>So the model recognizes all normal messages as harmless, but it might tell you a message is "harmless" when it's actually malicious :D</p>
+<p>In other words, if your friend Ahmed invites you to dinner, the system will deliver the message. But if someone wants to hack you, the system might hand you their message as if nothing's wrong with it.</p>
+<p><b>Recall (sensitivity)</b>: this is what we just explained. Here the system tells you it only caught 79% of the malicious messages... meaning 21% of the malicious messages were classified as normal, and that's a big problem :]</p>
+<p>Now that we've trained the model, measured its accuracy and found its strengths and weaknesses, we can try it out, then save it and turn it into a complete system a user can work with.</p>
+<p><b># Test the model with a new message</b></p>
+<pre dir="ltr"><code>def predict_spam(message):
+    # Preprocess the input message
+    processed_message = preprocess_text(message)
+    # Convert the message to the same format as training data
+    message_vector = vectorizer.transform([processed_message]).toarray()
+    # Predict using the trained model
+    prediction = model.predict(message_vector)
+    return 'Spam' if prediction == 1 else 'Ham'
+
+# Test the model with a new message
+new_message = "Congratulations! You've won a $1000 gift card! Claim your prize now by clicking this link: [link]. Hurry, offer expires soon!"
+print(predict_spam(new_message))</code></pre>
+<p>This is the message we want to test. Note that the model never saw this message, in training or in testing. Let's see what it thinks.</p>
+<blockquote>Congratulations! You've won a $1000 gift card! Claim your prize now by clicking this link: [link]. Hurry, offer expires soon!</blockquote>
+<img alt="Screenshot" loading="lazy" src="img-07.png"/>
+<p>Congratulations, we just built our first model that's useful in this field! But let's make things a bit better: let's save the model we trained and build a website that uses it.</p>
+<pre dir="ltr"><code>import joblib
+
+# Save the model
+joblib.dump(model, 'spam_detector_model.pkl')
+
+# Save the vectorizer
+joblib.dump(vectorizer, 'vectorizer.pkl')
+
+print("Model and vectorizer saved successfully!")</code></pre>
+<p>Now that the model is saved as <code>spam_detector_model.pkl</code> and <code>vectorizer.pkl</code>, let's build a simple website that uses the trained model, instead of running the code every time.</p>
+<p>Here's the final code for the whole model:</p>
+<pre dir="ltr"><code>import pandas as pd
+import numpy as np
+
+# Load the SMS Spam Collection dataset (CSV file)
+data = pd.read_csv('spam.csv', encoding='latin-1')
+
+# Display the first few rows of the dataset
+print(data.head())
+
+import re
+import nltk
+from nltk.corpus import stopwords
+from nltk.stem import PorterStemmer
+
+# Download the stopwords corpus
+nltk.download('stopwords')
+
+# Initialize the stemmer
+stemmer = PorterStemmer()
+
+# Preprocessing function
+def preprocess_text(text):
+    # Convert text to lowercase
+    text = text.lower()
+    # Remove non-alphabetic characters (keep spaces)
+    text = re.sub(r'[^a-zA-Z\s]', '', text)
+    # Tokenize the text
+    words = text.split()
+    # Remove stopwords and stem the words
+    words = [stemmer.stem(word) for word in words if word not in stopwords.words('english')]
+    return ' '.join(words)
+
+# Apply the preprocessing function to the messages
+data['v2'] = data['v2'].apply(preprocess_text)
+
+# Display the cleaned data
+print(data.head())
+
+from sklearn.feature_extraction.text import TfidfVectorizer
+
+# Convert text to numerical features using TF-IDF
+vectorizer = TfidfVectorizer(max_features=5000)  # Limit to top 5000 features
+X = vectorizer.fit_transform(data['v2']).toarray()
+
+# Labels: spam or ham
+y = data['v1'].map({'ham': 0, 'spam': 1}).values
+
+from sklearn.model_selection import train_test_split
+from sklearn.naive_bayes import MultinomialNB
+from sklearn.metrics import accuracy_score, confusion_matrix, classification_report
+
+# Split data into training and testing sets
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+# Train the Naive Bayes model
+model = MultinomialNB()
+model.fit(X_train, y_train)
+
+
+
+from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score
+
+# Predict the test set
+y_pred = model.predict(X_test)
+
+# Calculate evaluation metrics
+accuracy = accuracy_score(y_test, y_pred)
+precision = precision_score(y_test, y_pred)
+recall = recall_score(y_test, y_pred)
+f1 = f1_score(y_test, y_pred)
+
+print("Model Evaluation Metrics:")
+print(f"Accuracy: {accuracy:.2f}")
+print(f"Precision: {precision:.2f}")
+print(f"Recall: {recall:.2f}")
+print(f"F1-Score: {f1:.2f}")
+
+
+
+from sklearn.metrics import classification_report
+
+#Generate classification report
+report = classification_report(y_test, y_pred, target_names=["Ham", "Spam"])
+print(report)
+
+
+def predict_spam(message):
+    # Preprocess the input message
+    processed_message = preprocess_text(message)
+    # Convert the message to the same format as training data
+    message_vector = vectorizer.transform([processed_message]).toarray()
+    # Predict using the trained model
+    prediction = model.predict(message_vector)
+    return 'Spam' if prediction == 1 else 'Ham'
+
+# Test the model with a new message
+new_message = "Congratulations! You've won a $1000 gift card! Claim your prize now by clicking this link: [link]. Hurry, offer expires soon!"
+print(predict_spam(new_message))
+
+import joblib
+
+# Save the model
+joblib.dump(model, 'spam_detector_model.pkl')
+
+# Save the vectorizer
+joblib.dump(vectorizer, 'vectorizer.pkl')
+
+print("Model and vectorizer saved successfully!")</code></pre>
+<p>You can download the ready-to-use website from <a href="https://github.com/Limbo0x01/AI-hacking-01-AI-hacking-spam_detector_webapp">here</a>.</p>
+<p>Here's the end result:</p>
+<img alt="Animation of the spam detector website" loading="lazy" src="img-08.gif"/>
+<p>See you in the next lesson.</p>
+</main>
+
+<footer>
+  <a href="../../">HOME</a> • <a href="../../#articles">ARTICLES</a> • <a href="https://nakerah.net/community/resources/01-machine-learning-spam-detection.270/">ORIGINAL ON NAKERAH</a>
+</footer>
+
+</body>
+</html>

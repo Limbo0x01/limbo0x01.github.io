@@ -11,7 +11,7 @@ a { color: #00e; }
 a:visited { color: #551a8b; }
 
 /* article pages: Arabic reads badly in monospace, so prose gets a proportional font */
-.article { font-family: Tahoma, "Noto Sans Arabic", "Segoe UI", sans-serif; line-height: 1.8; }
+.article[dir="rtl"] { font-family: Tahoma, "Noto Sans Arabic", "Segoe UI", sans-serif; line-height: 1.8; }
 .article img { display: block; max-width: 100%; height: auto; margin: 1em auto; padding: 2px; border: 2px dashed #333; background: #fff; }
 .article pre { font-family: Inconsolata, ui-monospace, Menlo, Consolas, monospace; line-height: 1.4; text-align: left; background: lightyellow; border: 2px dashed #333; padding: .5em 1em; overflow-x: auto; }
 .article code { font-family: Inconsolata, ui-monospace, Menlo, Consolas, monospace; background: lightyellow; }

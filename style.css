@@ -1,0 +1,17 @@
+body { max-width: 50em; margin: auto; padding: 0 1em; font: 1.05em/1.4 Inconsolata, ui-monospace, Menlo, Consolas, monospace; background: #eee; color: #000; }
+header, nav, footer { border: 2px dashed #333; background: #ccc; margin: 1em 0; padding: 1em; }
+header h1 { margin: 0; }
+header p { margin: 0; font-size: x-small; }
+footer { text-align: center; }
+main { padding: 0 1em; }
+h1, h2 { margin-top: 1.5em; }
+li { margin: .3em 0; }
+a { color: #00e; }
+a:visited { color: #551a8b; }
+
+/* article pages: Arabic reads badly in monospace, so prose gets a proportional font */
+.article { font-family: Tahoma, "Noto Sans Arabic", "Segoe UI", sans-serif; line-height: 1.8; }
+.article img { display: block; max-width: 100%; height: auto; margin: 1em auto; padding: 2px; border: 2px dashed #333; background: #fff; }
+.article pre { font-family: Inconsolata, ui-monospace, Menlo, Consolas, monospace; line-height: 1.4; text-align: left; background: lightyellow; border: 2px dashed #333; padding: .5em 1em; overflow-x: auto; }
+.article code { font-family: Inconsolata, ui-monospace, Menlo, Consolas, monospace; background: lightyellow; }
+.article blockquote { margin: 1em 0; padding: .5em 1em; border: 2px dashed #333; background: #fff; }

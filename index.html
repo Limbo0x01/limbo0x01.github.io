@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ahmed Attia (MrLimbo) · AI Red Teaming &amp; Offensive Security</title>
+<meta name="description" content="Ahmed Attia (MrLimbo): offensive security engineer working on AI red teaming and agentic AI security. Projects, research, YouTube and contact.">
+<meta property="og:title" content="Ahmed Attia (MrLimbo)">
+<meta property="og:description" content="AI red teaming, agentic AI security and offensive security engineering.">
+<meta property="og:url" content="https://limbo0x01.github.io/">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0b0f14">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0f14'/%3E%3Ctext x='5' y='22' font-family='monospace' font-size='16' font-weight='700' fill='%234ade80'%3E&gt;_%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #0b0f14; --panel: #111821; --line: #1f2a37;
+    --fg: #e6edf3; --muted: #9aa7b4; --accent: #4ade80;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.65 var(--sans); }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 24px; }
+
+  nav { position: sticky; top: 0; z-index: 1; background: rgba(11,15,20,.88); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 56px; }
+  .brand { font-family: var(--mono); font-weight: 700; color: var(--fg); }
+  .brand span { color: var(--accent); }
+  nav ul { display: flex; gap: 20px; list-style: none; margin: 0; padding: 0; font-size: 14px; }
+  nav ul a { color: var(--muted); }
+  nav ul a:hover { color: var(--fg); text-decoration: none; }
+
+  header.wrap { padding: 88px 24px 56px; }
+  .prompt { font-family: var(--mono); color: var(--accent); font-size: 14px; margin: 0 0 12px; }
+  h1 { font-size: clamp(36px, 6vw, 56px); line-height: 1.1; margin: 0 0 12px; letter-spacing: -0.02em; }
+  .role { font-family: var(--mono); color: var(--muted); font-size: 15px; margin: 0 0 24px; }
+  .lead { font-size: 18px; max-width: 680px; margin: 0 0 32px; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-block; padding: 10px 18px; border: 1px solid var(--line); border-radius: 8px; color: var(--fg); font-size: 15px; }
+  .btn:hover { border-color: var(--accent); text-decoration: none; }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #06210f; font-weight: 600; }
+
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; margin: 0 0 24px; }
+  .stat { background: var(--panel); padding: 20px; }
+  .stat b { display: block; font-family: var(--mono); font-size: 26px; color: var(--accent); }
+  .stat span { color: var(--muted); font-size: 14px; }
+
+  section { padding: 56px 0; border-top: 1px solid var(--line); }
+  h2 { font-family: var(--mono); font-size: 14px; text-transform: uppercase; letter-spacing: .12em; color: var(--accent); margin: 0 0 24px; }
+  h3 { font-size: 19px; margin: 0 0 4px; }
+  .tags { font-family: var(--mono); font-size: 13px; color: var(--muted); margin: 0 0 12px; }
+
+  .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 24px; display: flex; flex-direction: column; }
+  .card:hover { border-color: #2e3d4f; }
+  .card p { margin: 0 0 16px; color: #c9d3dc; }
+  .card ul { margin: 0 0 16px; padding-left: 18px; color: #c9d3dc; }
+  .card li { margin-bottom: 6px; }
+  .card .link { margin-top: auto; font-family: var(--mono); font-size: 14px; }
+
+  .timeline { list-style: none; margin: 0; padding: 0; }
+  .timeline li { display: grid; grid-template-columns: 180px 1fr; gap: 24px; padding: 16px 0; border-bottom: 1px dashed var(--line); }
+  .timeline li:last-child { border-bottom: 0; }
+  .when { font-family: var(--mono); font-size: 14px; color: var(--muted); padding-top: 2px; }
+  .timeline p { margin: 4px 0 0; color: #c9d3dc; }
+
+  .skills { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0 0 24px; }
+  .skills li { font-family: var(--mono); font-size: 13px; border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; color: #c9d3dc; }
+
+  .contact { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .contact a { display: block; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; color: var(--fg); }
+  .contact a:hover { border-color: var(--accent); text-decoration: none; }
+  .contact small { display: block; font-family: var(--mono); color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+
+  footer { padding: 32px 0 48px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; font-family: var(--mono); }
+
+  @media (max-width: 760px) {
+    nav ul { display: none; }
+    header.wrap { padding: 56px 24px 40px; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .cards, .contact { grid-template-columns: 1fr; }
+    .timeline li { grid-template-columns: 1fr; gap: 0; }
+  }
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top">limbo0x01<span>_</span></a>
+    <ul>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#community">Community</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="top">
+  <header class="wrap">
+    <p class="prompt">$ whoami</p>
+    <h1>Ahmed Attia <span style="color:var(--muted);font-weight:400">· MrLimbo</span></h1>
+    <p class="role">AI Red Teaming · Agentic AI Security · Offensive Security Engineering</p>
+    <p class="lead">Offensive security engineer with 8+ years in red teaming, penetration testing, exploit development and bug bounty. I build LLM agents and security models from scratch, and I break AI systems: prompt injection, tool-use escalation, scope bypass and training-data leakage.</p>
+    <div class="buttons">
+      <a class="btn primary" href="#projects">See my projects</a>
+      <a class="btn" href="https://github.com/Limbo0x01">GitHub</a>
+      <a class="btn" href="https://www.youtube.com/@limbo0x01">YouTube</a>
+      <a class="btn" href="mailto:mrlimbo.business@gmail.com">Email me</a>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat"><b>8+</b><span>years in offensive security</span></div>
+      <div class="stat"><b>126K+</b><span>YouTube subscribers</span></div>
+      <div class="stat"><b>6.5M+</b><span>views on my research</span></div>
+      <div class="stat"><b>3.6&times;</b><span>more CTF solves than the base model</span></div>
+    </div>
+  </div>
+
+  <section id="projects">
+    <div class="wrap">
+      <h2>Projects</h2>
+      <div class="cards">
+        <article class="card">
+          <h3>OSM Agent</h3>
+          <p class="tags">Go · agent architecture · guardrails</p>
+          <p>A security agent for the terminal, for bug bounty, pentest and CTF work, built from scratch in Go.</p>
+          <ul>
+            <li>Every shell and HTTP action is checked against scope first, including redirects, DNS and alternate IP encodings.</li>
+            <li>A finding counts only when logged tool output proves it.</li>
+            <li>Egress allowlists, a kill switch and append-only audit logs.</li>
+          </ul>
+          <a class="link" href="https://github.com/Limbo0x01/osm">github.com/Limbo0x01/osm &rarr;</a>
+        </article>
+        <article class="card">
+          <h3>OSM Model</h3>
+          <p class="tags">Qwen3 · PyTorch · llama.cpp · eval harness</p>
+          <p>A 1.7B-parameter offensive security model, trained on a single RTX 4090.</p>
+          <ul>
+            <li>Continued pretraining on 1.66B tokens of security docs, books and writeups.</li>
+            <li>Solved ~18 of 43 real CTF challenges vs ~5 for the stock base model, in a sandboxed evaluation harness.</li>
+            <li>Tool use trained with randomized tool names and schemas.</li>
+          </ul>
+          <a class="link" href="https://huggingface.co/limbo0x01">huggingface.co/limbo0x01 &rarr;</a>
+        </article>
+        <article class="card">
+          <h3>HTB Methodology MCP</h3>
+          <p class="tags">Python · MCP · BGE embeddings</p>
+          <p>An MCP server that gives AI agents an offensive-methodology search tool. One <code>uvx</code> command to run.</p>
+          <ul>
+            <li>543 public Hack The Box writeups distilled into 2,179 technique cards.</li>
+            <li>Semantic search with precomputed vectors, no vector database needed.</li>
+          </ul>
+          <a class="link" href="https://github.com/Limbo0x01/htb-methodology-mcp">github.com/Limbo0x01/htb-methodology-mcp &rarr;</a>
+        </article>
+        <article class="card">
+          <h3>ARTEX</h3>
+          <p class="tags">AI pentesting · self-hosted · AGPL-3.0</p>
+          <p>I maintain the community continuation of ARTEX, an autonomous AI penetration testing system: self-hosted, model-agnostic, with evidence-backed findings.</p>
+          <a class="link" href="https://github.com/Limbo0x01/ARTEX">github.com/Limbo0x01/ARTEX &rarr;</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <h2>Experience</h2>
+      <ul class="timeline">
+        <li><span class="when">2021 – now</span><div><h3>Independent Security Researcher &amp; Red Team Contractor</h3><p>Vulnerability research, web app assessments and code review. Bug bounty since 2018 on Bugcrowd and private programs.</p></div></li>
+        <li><span class="when">2021 – now</span><div><h3>Cybersecurity Consultant, Global Knowledge</h3><p>Attack scenarios, red-team and CTF exercises, and hands-on labs for national training programs.</p></div></li>
+        <li><span class="when">2024</span><div><h3>Technical Assistant, SANS / CyberNas</h3><p>Dubai. Supported SANS instructors and students across courses and lab platforms.</p></div></li>
+        <li><span class="when">2020 – 2021</span><div><h3>Security Engineer, CyberDefender</h3><p>Malware analysis, incident investigation and attack-chain reconstruction.</p></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <h2>Skills &amp; certifications</h2>
+      <ul class="skills">
+        <li>AI red teaming</li><li>Prompt injection</li><li>Agent security</li><li>MCP</li><li>LLM training &amp; LoRA</li><li>RAG</li>
+        <li>Red teaming</li><li>Web app security</li><li>Exploit development</li><li>Malware analysis</li><li>Go</li><li>Python</li>
+      </ul>
+      <p>CWEE (2025) · CompTIA PenTest+ · Azure Security Engineer Associate · CEH · CHFI · CySA+ · SANS SEC460, SEC504, FOR508</p>
+      <p>🏆 First place, CyberWar Games 2021 CTF (1,500+ participants)</p>
+    </div>
+  </section>
+
+  <section id="community">
+    <div class="wrap">
+      <h2>Community</h2>
+      <div class="cards">
+        <article class="card">
+          <h3>MrLimbo on YouTube</h3>
+          <p>Arabic videos on ethical hacking, malware analysis, reverse engineering and CTFs.</p>
+          <a class="link" href="https://www.youtube.com/@limbo0x01">youtube.com/@limbo0x01 &rarr;</a>
+        </article>
+        <article class="card">
+          <h3>Discord server</h3>
+          <p>Join the community to ask questions, share writeups and solve CTFs together.</p>
+          <a class="link" href="https://discord.gg/rFfeKeVQJa">discord.gg/rFfeKeVQJa &rarr;</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <h2>Contact</h2>
+      <div class="contact">
+        <a href="mailto:mrlimbo.business@gmail.com">Email<small>mrlimbo.business@gmail.com</small></a>
+        <a href="https://linkedin.com/in/limbo0x01">LinkedIn<small>in/limbo0x01</small></a>
+        <a href="https://github.com/Limbo0x01">GitHub<small>Limbo0x01</small></a>
+        <a href="https://huggingface.co/limbo0x01">Hugging Face<small>limbo0x01</small></a>
+        <a href="https://www.youtube.com/@limbo0x01">YouTube<small>@limbo0x01</small></a>
+        <a href="https://discord.gg/rFfeKeVQJa">Discord<small>discord.gg/rFfeKeVQJa</small></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Ahmed Attia · limbo0x01</div>
+</footer>
+
+</body>
+</html>

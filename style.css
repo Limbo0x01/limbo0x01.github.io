@@ -4,7 +4,8 @@ header h1 { margin: 0; }
 header p { margin: 0; font-size: x-small; }
 footer { text-align: center; }
 main { padding: 0 1em; }
-h1, h2 { margin-top: 1.5em; }
+h1, h2 { margin-top: 1.5em; clear: both; }
+.photo { float: right; width: 12em; max-width: 40%; height: auto; margin: 0 0 1em 1em; padding: 2px; border: 2px dashed #333; background: #fff; }
 li { margin: .3em 0; }
 a { color: #00e; }
 a:visited { color: #551a8b; }

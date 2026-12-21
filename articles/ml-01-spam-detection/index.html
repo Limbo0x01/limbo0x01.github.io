@@ -44,7 +44,7 @@
 سنقوم اولا بتحميل بعض المكتبات الضرورية للـ Python3.11  :</p>
 </p>
 <br/>
-<pre dir="ltr"><code>pip install pandas scikit-learn nltk numpy</code></pre>
+<pre dir="ltr"><code>pip<span class="w"> </span>install<span class="w"> </span>pandas<span class="w"> </span>scikit-learn<span class="w"> </span>nltk<span class="w"> </span>numpy</code></pre>
 <p><br/>
 </p>
 <br/>
@@ -61,14 +61,14 @@
 </p>
 <br/><br/></p>
 <br/>
-<pre dir="ltr"><code>import pandas as pd
-import numpy as np
+<pre dir="ltr"><code><span class="kn">import</span> <span class="nn">pandas</span> <span class="k">as</span> <span class="nn">pd</span>
+<span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
 
-# Load the SMS Spam Collection dataset (CSV file)
-data = pd.read_csv('spam.csv', encoding='latin-1')
+<span class="c1"># Load the SMS Spam Collection dataset (CSV file)</span>
+<span class="n">data</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s1">&#39;spam.csv&#39;</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s1">&#39;latin-1&#39;</span><span class="p">)</span>
 
-# Display the first few rows of the dataset
-print(data.head())</code></pre>
+<span class="c1"># Display the first few rows of the dataset</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">head</span><span class="p">())</span></code></pre>
 <p>سنلاحظ أن هذا هو شكل المف بإستخدام البايثون.<br/>
 .<br/>
 <img alt="Screenshot 2025-01-17 191318.png" loading="lazy" src="img-02.png" width="824" height="197"/>
@@ -88,34 +88,34 @@ print(data.head())</code></pre>
 <br/>
 .</p>
 <br/>
-<pre dir="ltr"><code>import re
-import nltk
-from nltk.corpus import stopwords
-from nltk.stem import PorterStemmer
+<pre dir="ltr"><code><span class="kn">import</span> <span class="nn">re</span>
+<span class="kn">import</span> <span class="nn">nltk</span>
+<span class="kn">from</span> <span class="nn">nltk.corpus</span> <span class="kn">import</span> <span class="n">stopwords</span>
+<span class="kn">from</span> <span class="nn">nltk.stem</span> <span class="kn">import</span> <span class="n">PorterStemmer</span>
 
-# Download the stopwords corpus
-#nltk.download('stopwords')
+<span class="c1"># Download the stopwords corpus</span>
+<span class="c1">#nltk.download(&#39;stopwords&#39;)</span>
 
-# Initialize the stemmer
-stemmer = PorterStemmer()
+<span class="c1"># Initialize the stemmer</span>
+<span class="n">stemmer</span> <span class="o">=</span> <span class="n">PorterStemmer</span><span class="p">()</span>
 
-# Preprocessing function
-def preprocess_text(text):
-    # Convert text to lowercase
-    text = text.lower()
-    # Remove non-alphabetic characters (keep spaces)
-    text = re.sub(r'[^a-zA-Z\s]', '', text)
-    # Tokenize the text
-    words = text.split()
-    # Remove stopwords and stem the words
-    words = [stemmer.stem(word) for word in words if word not in stopwords.words('english')]
-    return ' '.join(words)
+<span class="c1"># Preprocessing function</span>
+<span class="k">def</span> <span class="nf">preprocess_text</span><span class="p">(</span><span class="n">text</span><span class="p">):</span>
+    <span class="c1"># Convert text to lowercase</span>
+    <span class="n">text</span> <span class="o">=</span> <span class="n">text</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+    <span class="c1"># Remove non-alphabetic characters (keep spaces)</span>
+    <span class="n">text</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s1">&#39;[^a-zA-Z\s]&#39;</span><span class="p">,</span> <span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+    <span class="c1"># Tokenize the text</span>
+    <span class="n">words</span> <span class="o">=</span> <span class="n">text</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
+    <span class="c1"># Remove stopwords and stem the words</span>
+    <span class="n">words</span> <span class="o">=</span> <span class="p">[</span><span class="n">stemmer</span><span class="o">.</span><span class="n">stem</span><span class="p">(</span><span class="n">word</span><span class="p">)</span> <span class="k">for</span> <span class="n">word</span> <span class="ow">in</span> <span class="n">words</span> <span class="k">if</span> <span class="n">word</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">stopwords</span><span class="o">.</span><span class="n">words</span><span class="p">(</span><span class="s1">&#39;english&#39;</span><span class="p">)]</span>
+    <span class="k">return</span> <span class="s1">&#39; &#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">words</span><span class="p">)</span>
 
-# Apply the preprocessing function to the messages
-data['v2'] = data['v2'].apply(preprocess_text)
+<span class="c1"># Apply the preprocessing function to the messages</span>
+<span class="n">data</span><span class="p">[</span><span class="s1">&#39;v2&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s1">&#39;v2&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="n">preprocess_text</span><span class="p">)</span>
 
-# Display the cleaned data
-print(data.head())</code></pre>
+<span class="c1"># Display the cleaned data</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">head</span><span class="p">())</span></code></pre>
 <p>وكما تلاحظ في الصورة قمنا بمعالجة الرسائل بشكل واضح.<br/>
 قبل المعالجة:<br/>
 <br/>
@@ -130,15 +130,15 @@ print(data.head())</code></pre>
 <b id="3-feature-extraction">3. Feature Extraction</b>​<p>عندما نقوم بالتعامل مع نصوص باستخدام  Machine Learning models ، من الضروري تحويل النص إلى ارقام، لأن هذة الـ Models  تعمل وتفهم بالأرقام، وبالطبع لا تفهم النصوص Text   . هناك طريقتان مستخدمتان على نطاق واسع من scikit-learn لهذا الغرض هما CountVectorizer وTfidfVectorizer. و " scikit-learn" هي من الاساس مكتبة Machine Learning مفتوحة المصدر بلغة Python. وهي توفر أدوات بسيطة وفعّالة لاستخراج البيانات وتحليلها، وهي مبنية على مكتبات بايثون الشهيرة مثل NumPy، وقت اتفقنا مسبقا اننا سنقوم بإستخدام هذه المكتبات لسهوله التعامل معها.<br/><br/>دعونا نلقي نظرة سريعة عن فكرة تحويل النصوص الى ارقام اولا.</p>
 <br/>
 <br/>
-<pre dir="ltr"><code>from sklearn.feature_extraction.text import TfidfVectorizer
+<pre dir="ltr"><code><span class="kn">from</span> <span class="nn">sklearn.feature_extraction.text</span> <span class="kn">import</span> <span class="n">TfidfVectorizer</span>
 
-# Sample messages
-messages = ["Congratulations! You've won a prize.", "Hi, how are you?"]
-# Convert text to numerical features
+<span class="c1"># Sample messages</span>
+<span class="n">messages</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;Congratulations! You&#39;ve won a prize.&quot;</span><span class="p">,</span> <span class="s2">&quot;Hi, how are you?&quot;</span><span class="p">]</span>
+<span class="c1"># Convert text to numerical features</span>
 
-vectorizer = TfidfVectorizer()
-X = vectorizer.fit_transform(messages)
-print(X.toarray())  # Transformed text features</code></pre>
+<span class="n">vectorizer</span> <span class="o">=</span> <span class="n">TfidfVectorizer</span><span class="p">()</span>
+<span class="n">X</span> <span class="o">=</span> <span class="n">vectorizer</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">messages</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">X</span><span class="o">.</span><span class="n">toarray</span><span class="p">())</span>  <span class="c1"># Transformed text features</span></code></pre>
 <img alt="Screenshot 2025-01-18 072251.png" loading="lazy" src="img-05.png" width="1082" height="468"/>
 <br/>
 <p><br/>
@@ -169,14 +169,14 @@ print(X.toarray())  # Transformed text features</code></pre>
 = أما عند إزالة كلمة "<b>الكبيرة</b>"، يبقى المعنى واضحًا: "الشجرة في الحديقة تعطي ظلاً واسعاً."<br/><br/><p>لذا هنا ستقوم المكتبة بإعطاء الكلمات ارقام وقيم حسب كل كلمة في الجملة وموقعها واهميتها..<br/>
 </p>
 <br/>
-<pre dir="ltr"><code>from sklearn.feature_extraction.text import TfidfVectorizer
+<pre dir="ltr"><code><span class="kn">from</span> <span class="nn">sklearn.feature_extraction.text</span> <span class="kn">import</span> <span class="n">TfidfVectorizer</span>
 
-# Convert text to numerical features using TF-IDF
-vectorizer = TfidfVectorizer(max_features=5000)  # Limit to top 5000 features
-X = vectorizer.fit_transform(data['v2']).toarray()
+<span class="c1"># Convert text to numerical features using TF-IDF</span>
+<span class="n">vectorizer</span> <span class="o">=</span> <span class="n">TfidfVectorizer</span><span class="p">(</span><span class="n">max_features</span><span class="o">=</span><span class="mi">5000</span><span class="p">)</span>  <span class="c1"># Limit to top 5000 features</span>
+<span class="n">X</span> <span class="o">=</span> <span class="n">vectorizer</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s1">&#39;v2&#39;</span><span class="p">])</span><span class="o">.</span><span class="n">toarray</span><span class="p">()</span>
 
-# Labels: spam or ham
-y = data['v1'].map({'ham': 0, 'spam': 1}).values</code></pre>
+<span class="c1"># Labels: spam or ham</span>
+<span class="n">y</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s1">&#39;v1&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">({</span><span class="s1">&#39;ham&#39;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s1">&#39;spam&#39;</span><span class="p">:</span> <span class="mi">1</span><span class="p">})</span><span class="o">.</span><span class="n">values</span></code></pre>
 <p>وكما ترون، الضار يشار له بالرقم 1 اما الرسائل العادية يشار لها بالرقم 0 ..<br/>
 </p>
 </p>
@@ -187,23 +187,23 @@ y = data['v1'].map({'ham': 0, 'spam': 1}).values</code></pre>
 <br/>
 </p>
 <br/>
-<pre dir="ltr"><code>from sklearn.model_selection import train_test_split
-from sklearn.naive_bayes import MultinomialNB
-from sklearn.metrics import accuracy_score, confusion_matrix, classification_report
+<pre dir="ltr"><code><span class="kn">from</span> <span class="nn">sklearn.model_selection</span> <span class="kn">import</span> <span class="n">train_test_split</span>
+<span class="kn">from</span> <span class="nn">sklearn.naive_bayes</span> <span class="kn">import</span> <span class="n">MultinomialNB</span>
+<span class="kn">from</span> <span class="nn">sklearn.metrics</span> <span class="kn">import</span> <span class="n">accuracy_score</span><span class="p">,</span> <span class="n">confusion_matrix</span><span class="p">,</span> <span class="n">classification_report</span>
 
-# Split data into training and testing sets
-X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+<span class="c1"># Split data into training and testing sets</span>
+<span class="n">X_train</span><span class="p">,</span> <span class="n">X_test</span><span class="p">,</span> <span class="n">y_train</span><span class="p">,</span> <span class="n">y_test</span> <span class="o">=</span> <span class="n">train_test_split</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">test_size</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
 
-# Train the Naive Bayes model
-model = MultinomialNB()
-model.fit(X_train, y_train)
+<span class="c1"># Train the Naive Bayes model</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">MultinomialNB</span><span class="p">()</span>
+<span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_train</span><span class="p">,</span> <span class="n">y_train</span><span class="p">)</span>
 
 
 
-from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score
+<span class="kn">from</span> <span class="nn">sklearn.metrics</span> <span class="kn">import</span> <span class="n">accuracy_score</span><span class="p">,</span> <span class="n">precision_score</span><span class="p">,</span> <span class="n">recall_score</span><span class="p">,</span> <span class="n">f1_score</span>
 
-# Predict the test set
-y_pred = model.predict(X_test)</code></pre>
+<span class="c1"># Predict the test set</span>
+<span class="n">y_pred</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X_test</span><span class="p">)</span></code></pre>
 <p><br/>
 الان وبعد ان قمنا بتدريب النموزج ، يجب علينا فعل شيئين آخرين وهما الاول:<br/>
 معرفة دقة وكفائة النموزج<br/>
@@ -214,25 +214,25 @@ y_pred = model.predict(X_test)</code></pre>
 يعد تقييم نموذج التعلم الآلي أمرًا بالغ الأهمية لفهم أدائه. فيما يلي الخطوات الرئيسية لتقييم نموذج اكتشاف البريد العشوائي:</p>
 <br/>
 <br/>
-<pre dir="ltr"><code># Calculate evaluation metrics
-accuracy = accuracy_score(y_test, y_pred)
-precision = precision_score(y_test, y_pred)
-recall = recall_score(y_test, y_pred)
-f1 = f1_score(y_test, y_pred)
+<pre dir="ltr"><code><span class="c1"># Calculate evaluation metrics</span>
+<span class="n">accuracy</span> <span class="o">=</span> <span class="n">accuracy_score</span><span class="p">(</span><span class="n">y_test</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">)</span>
+<span class="n">precision</span> <span class="o">=</span> <span class="n">precision_score</span><span class="p">(</span><span class="n">y_test</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">)</span>
+<span class="n">recall</span> <span class="o">=</span> <span class="n">recall_score</span><span class="p">(</span><span class="n">y_test</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">)</span>
+<span class="n">f1</span> <span class="o">=</span> <span class="n">f1_score</span><span class="p">(</span><span class="n">y_test</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">)</span>
 
-print("Model Evaluation Metrics:")
-print(f"Accuracy: {accuracy:.2f}")
-print(f"Precision: {precision:.2f}")
-print(f"Recall: {recall:.2f}")
-print(f"F1-Score: {f1:.2f}")
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Model Evaluation Metrics:&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Accuracy: </span><span class="si">{</span><span class="n">accuracy</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Precision: </span><span class="si">{</span><span class="n">precision</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Recall: </span><span class="si">{</span><span class="n">recall</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;F1-Score: </span><span class="si">{</span><span class="n">f1</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
 
 
 
-from sklearn.metrics import classification_report
+<span class="kn">from</span> <span class="nn">sklearn.metrics</span> <span class="kn">import</span> <span class="n">classification_report</span>
 
-#Generate classification report
-report = classification_report(y_test, y_pred, target_names=["Ham", "Spam"])
-print(report)</code></pre>
+<span class="c1">#Generate classification report</span>
+<span class="n">report</span> <span class="o">=</span> <span class="n">classification_report</span><span class="p">(</span><span class="n">y_test</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">,</span> <span class="n">target_names</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;Ham&quot;</span><span class="p">,</span> <span class="s2">&quot;Spam&quot;</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">report</span><span class="p">)</span></code></pre>
 <img alt="Screenshot 2025-01-18 074430.png" loading="lazy" src="img-06.png" width="881" height="413"/>
 <br/>
 <br/>
@@ -269,18 +269,18 @@ False Negatives (FN): 10 (Spam messages incorrectly classified as ham)</b><br/>
 
 
 
-<pre dir="ltr"><code>def predict_spam(message):
-    # Preprocess the input message
-    processed_message = preprocess_text(message)
-    # Convert the message to the same format as training data
-    message_vector = vectorizer.transform([processed_message]).toarray()
-    # Predict using the trained model
-    prediction = model.predict(message_vector)
-    return 'Spam' if prediction == 1 else 'Ham'
+<pre dir="ltr"><code><span class="k">def</span> <span class="nf">predict_spam</span><span class="p">(</span><span class="n">message</span><span class="p">):</span>
+    <span class="c1"># Preprocess the input message</span>
+    <span class="n">processed_message</span> <span class="o">=</span> <span class="n">preprocess_text</span><span class="p">(</span><span class="n">message</span><span class="p">)</span>
+    <span class="c1"># Convert the message to the same format as training data</span>
+    <span class="n">message_vector</span> <span class="o">=</span> <span class="n">vectorizer</span><span class="o">.</span><span class="n">transform</span><span class="p">([</span><span class="n">processed_message</span><span class="p">])</span><span class="o">.</span><span class="n">toarray</span><span class="p">()</span>
+    <span class="c1"># Predict using the trained model</span>
+    <span class="n">prediction</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">message_vector</span><span class="p">)</span>
+    <span class="k">return</span> <span class="s1">&#39;Spam&#39;</span> <span class="k">if</span> <span class="n">prediction</span> <span class="o">==</span> <span class="mi">1</span> <span class="k">else</span> <span class="s1">&#39;Ham&#39;</span>
 
-# Test the model with a new message
-new_message = "Congratulations! You've won a $1000 gift card! Claim your prize now by clicking this link: [link]. Hurry, offer expires soon!"
-print(predict_spam(new_message))</code></pre>
+<span class="c1"># Test the model with a new message</span>
+<span class="n">new_message</span> <span class="o">=</span> <span class="s2">&quot;Congratulations! You&#39;ve won a $1000 gift card! Claim your prize now by clicking this link: [link]. Hurry, offer expires soon!&quot;</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">predict_spam</span><span class="p">(</span><span class="n">new_message</span><span class="p">))</span></code></pre>
 <p>هذه هي الرسالة التي نود ان نختبرها، للعلم هو لم يرى ابدا هذه الرساله سواء خلال التدريب او الاختباار.. لنرى كيف سيفكر<br/>
 </p>
 <br/>
@@ -296,128 +296,128 @@ print(predict_spam(new_message))</code></pre>
 <br/><br/><p>والان مبروك قمنا بصناعة اول موديل يخدمنا في هذا المجال، لكن دعونا نجعل الامور افضل قليلا، لذا لنحفظ الموديل الذي قمنا بتدريبه ونقم بعمل موقع يستخدم هذا الموديل.<br/>
 </p>
 <br/>
-<pre dir="ltr"><code>import joblib
+<pre dir="ltr"><code><span class="kn">import</span> <span class="nn">joblib</span>
 
-# Save the model
-joblib.dump(model, 'spam_detector_model.pkl')
+<span class="c1"># Save the model</span>
+<span class="n">joblib</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="s1">&#39;spam_detector_model.pkl&#39;</span><span class="p">)</span>
 
-# Save the vectorizer
-joblib.dump(vectorizer, 'vectorizer.pkl')
+<span class="c1"># Save the vectorizer</span>
+<span class="n">joblib</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">vectorizer</span><span class="p">,</span> <span class="s1">&#39;vectorizer.pkl&#39;</span><span class="p">)</span>
 
-print("Model and vectorizer saved successfully!")</code></pre>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Model and vectorizer saved successfully!&quot;</span><span class="p">)</span></code></pre>
 <p>وبعد ان تم حفظ المودل تحت اسم spam_detector_model.pkl و 'vectorizer.pkl لنقم بعمل موقع بسيط يقوم بإستخدام الموديل الذي تم تدريبة عوضا عن تشغيل الكود كل مره...<br/>
 <br/>
 اليك الكود النهائي للموديل بأكمله:<br/>
 </p>
 <br/>
-<pre dir="ltr"><code>import pandas as pd
-import numpy as np
+<pre dir="ltr"><code><span class="kn">import</span> <span class="nn">pandas</span> <span class="k">as</span> <span class="nn">pd</span>
+<span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
 
-# Load the SMS Spam Collection dataset (CSV file)
-data = pd.read_csv('spam.csv', encoding='latin-1')
+<span class="c1"># Load the SMS Spam Collection dataset (CSV file)</span>
+<span class="n">data</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s1">&#39;spam.csv&#39;</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s1">&#39;latin-1&#39;</span><span class="p">)</span>
 
-# Display the first few rows of the dataset
-print(data.head())
+<span class="c1"># Display the first few rows of the dataset</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
 
-import re
-import nltk
-from nltk.corpus import stopwords
-from nltk.stem import PorterStemmer
+<span class="kn">import</span> <span class="nn">re</span>
+<span class="kn">import</span> <span class="nn">nltk</span>
+<span class="kn">from</span> <span class="nn">nltk.corpus</span> <span class="kn">import</span> <span class="n">stopwords</span>
+<span class="kn">from</span> <span class="nn">nltk.stem</span> <span class="kn">import</span> <span class="n">PorterStemmer</span>
 
-# Download the stopwords corpus
-nltk.download('stopwords')
+<span class="c1"># Download the stopwords corpus</span>
+<span class="n">nltk</span><span class="o">.</span><span class="n">download</span><span class="p">(</span><span class="s1">&#39;stopwords&#39;</span><span class="p">)</span>
 
-# Initialize the stemmer
-stemmer = PorterStemmer()
+<span class="c1"># Initialize the stemmer</span>
+<span class="n">stemmer</span> <span class="o">=</span> <span class="n">PorterStemmer</span><span class="p">()</span>
 
-# Preprocessing function
-def preprocess_text(text):
-    # Convert text to lowercase
-    text = text.lower()
-    # Remove non-alphabetic characters (keep spaces)
-    text = re.sub(r'[^a-zA-Z\s]', '', text)
-    # Tokenize the text
-    words = text.split()
-    # Remove stopwords and stem the words
-    words = [stemmer.stem(word) for word in words if word not in stopwords.words('english')]
-    return ' '.join(words)
+<span class="c1"># Preprocessing function</span>
+<span class="k">def</span> <span class="nf">preprocess_text</span><span class="p">(</span><span class="n">text</span><span class="p">):</span>
+    <span class="c1"># Convert text to lowercase</span>
+    <span class="n">text</span> <span class="o">=</span> <span class="n">text</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+    <span class="c1"># Remove non-alphabetic characters (keep spaces)</span>
+    <span class="n">text</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s1">&#39;[^a-zA-Z\s]&#39;</span><span class="p">,</span> <span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+    <span class="c1"># Tokenize the text</span>
+    <span class="n">words</span> <span class="o">=</span> <span class="n">text</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
+    <span class="c1"># Remove stopwords and stem the words</span>
+    <span class="n">words</span> <span class="o">=</span> <span class="p">[</span><span class="n">stemmer</span><span class="o">.</span><span class="n">stem</span><span class="p">(</span><span class="n">word</span><span class="p">)</span> <span class="k">for</span> <span class="n">word</span> <span class="ow">in</span> <span class="n">words</span> <span class="k">if</span> <span class="n">word</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">stopwords</span><span class="o">.</span><span class="n">words</span><span class="p">(</span><span class="s1">&#39;english&#39;</span><span class="p">)]</span>
+    <span class="k">return</span> <span class="s1">&#39; &#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">words</span><span class="p">)</span>
 
-# Apply the preprocessing function to the messages
-data['v2'] = data['v2'].apply(preprocess_text)
+<span class="c1"># Apply the preprocessing function to the messages</span>
+<span class="n">data</span><span class="p">[</span><span class="s1">&#39;v2&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s1">&#39;v2&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="n">preprocess_text</span><span class="p">)</span>
 
-# Display the cleaned data
-print(data.head())
+<span class="c1"># Display the cleaned data</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
 
-from sklearn.feature_extraction.text import TfidfVectorizer
+<span class="kn">from</span> <span class="nn">sklearn.feature_extraction.text</span> <span class="kn">import</span> <span class="n">TfidfVectorizer</span>
 
-# Convert text to numerical features using TF-IDF
-vectorizer = TfidfVectorizer(max_features=5000)  # Limit to top 5000 features
-X = vectorizer.fit_transform(data['v2']).toarray()
+<span class="c1"># Convert text to numerical features using TF-IDF</span>
+<span class="n">vectorizer</span> <span class="o">=</span> <span class="n">TfidfVectorizer</span><span class="p">(</span><span class="n">max_features</span><span class="o">=</span><span class="mi">5000</span><span class="p">)</span>  <span class="c1"># Limit to top 5000 features</span>
+<span class="n">X</span> <span class="o">=</span> <span class="n">vectorizer</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s1">&#39;v2&#39;</span><span class="p">])</span><span class="o">.</span><span class="n">toarray</span><span class="p">()</span>
 
-# Labels: spam or ham
-y = data['v1'].map({'ham': 0, 'spam': 1}).values
+<span class="c1"># Labels: spam or ham</span>
+<span class="n">y</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s1">&#39;v1&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">({</span><span class="s1">&#39;ham&#39;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s1">&#39;spam&#39;</span><span class="p">:</span> <span class="mi">1</span><span class="p">})</span><span class="o">.</span><span class="n">values</span>
 
-from sklearn.model_selection import train_test_split
-from sklearn.naive_bayes import MultinomialNB
-from sklearn.metrics import accuracy_score, confusion_matrix, classification_report
+<span class="kn">from</span> <span class="nn">sklearn.model_selection</span> <span class="kn">import</span> <span class="n">train_test_split</span>
+<span class="kn">from</span> <span class="nn">sklearn.naive_bayes</span> <span class="kn">import</span> <span class="n">MultinomialNB</span>
+<span class="kn">from</span> <span class="nn">sklearn.metrics</span> <span class="kn">import</span> <span class="n">accuracy_score</span><span class="p">,</span> <span class="n">confusion_matrix</span><span class="p">,</span> <span class="n">classification_report</span>
 
-# Split data into training and testing sets
-X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+<span class="c1"># Split data into training and testing sets</span>
+<span class="n">X_train</span><span class="p">,</span> <span class="n">X_test</span><span class="p">,</span> <span class="n">y_train</span><span class="p">,</span> <span class="n">y_test</span> <span class="o">=</span> <span class="n">train_test_split</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">test_size</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
 
-# Train the Naive Bayes model
-model = MultinomialNB()
-model.fit(X_train, y_train)
-
-
-
-from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score
-
-# Predict the test set
-y_pred = model.predict(X_test)
-
-# Calculate evaluation metrics
-accuracy = accuracy_score(y_test, y_pred)
-precision = precision_score(y_test, y_pred)
-recall = recall_score(y_test, y_pred)
-f1 = f1_score(y_test, y_pred)
-
-print("Model Evaluation Metrics:")
-print(f"Accuracy: {accuracy:.2f}")
-print(f"Precision: {precision:.2f}")
-print(f"Recall: {recall:.2f}")
-print(f"F1-Score: {f1:.2f}")
+<span class="c1"># Train the Naive Bayes model</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">MultinomialNB</span><span class="p">()</span>
+<span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_train</span><span class="p">,</span> <span class="n">y_train</span><span class="p">)</span>
 
 
 
-from sklearn.metrics import classification_report
+<span class="kn">from</span> <span class="nn">sklearn.metrics</span> <span class="kn">import</span> <span class="n">accuracy_score</span><span class="p">,</span> <span class="n">precision_score</span><span class="p">,</span> <span class="n">recall_score</span><span class="p">,</span> <span class="n">f1_score</span>
 
-#Generate classification report
-report = classification_report(y_test, y_pred, target_names=["Ham", "Spam"])
-print(report)
+<span class="c1"># Predict the test set</span>
+<span class="n">y_pred</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X_test</span><span class="p">)</span>
+
+<span class="c1"># Calculate evaluation metrics</span>
+<span class="n">accuracy</span> <span class="o">=</span> <span class="n">accuracy_score</span><span class="p">(</span><span class="n">y_test</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">)</span>
+<span class="n">precision</span> <span class="o">=</span> <span class="n">precision_score</span><span class="p">(</span><span class="n">y_test</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">)</span>
+<span class="n">recall</span> <span class="o">=</span> <span class="n">recall_score</span><span class="p">(</span><span class="n">y_test</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">)</span>
+<span class="n">f1</span> <span class="o">=</span> <span class="n">f1_score</span><span class="p">(</span><span class="n">y_test</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Model Evaluation Metrics:&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Accuracy: </span><span class="si">{</span><span class="n">accuracy</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Precision: </span><span class="si">{</span><span class="n">precision</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Recall: </span><span class="si">{</span><span class="n">recall</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;F1-Score: </span><span class="si">{</span><span class="n">f1</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
 
 
-def predict_spam(message):
-    # Preprocess the input message
-    processed_message = preprocess_text(message)
-    # Convert the message to the same format as training data
-    message_vector = vectorizer.transform([processed_message]).toarray()
-    # Predict using the trained model
-    prediction = model.predict(message_vector)
-    return 'Spam' if prediction == 1 else 'Ham'
 
-# Test the model with a new message
-new_message = "Congratulations! You've won a $1000 gift card! Claim your prize now by clicking this link: [link]. Hurry, offer expires soon!"
-print(predict_spam(new_message))
+<span class="kn">from</span> <span class="nn">sklearn.metrics</span> <span class="kn">import</span> <span class="n">classification_report</span>
 
-import joblib
+<span class="c1">#Generate classification report</span>
+<span class="n">report</span> <span class="o">=</span> <span class="n">classification_report</span><span class="p">(</span><span class="n">y_test</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">,</span> <span class="n">target_names</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;Ham&quot;</span><span class="p">,</span> <span class="s2">&quot;Spam&quot;</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">report</span><span class="p">)</span>
 
-# Save the model
-joblib.dump(model, 'spam_detector_model.pkl')
 
-# Save the vectorizer
-joblib.dump(vectorizer, 'vectorizer.pkl')
+<span class="k">def</span> <span class="nf">predict_spam</span><span class="p">(</span><span class="n">message</span><span class="p">):</span>
+    <span class="c1"># Preprocess the input message</span>
+    <span class="n">processed_message</span> <span class="o">=</span> <span class="n">preprocess_text</span><span class="p">(</span><span class="n">message</span><span class="p">)</span>
+    <span class="c1"># Convert the message to the same format as training data</span>
+    <span class="n">message_vector</span> <span class="o">=</span> <span class="n">vectorizer</span><span class="o">.</span><span class="n">transform</span><span class="p">([</span><span class="n">processed_message</span><span class="p">])</span><span class="o">.</span><span class="n">toarray</span><span class="p">()</span>
+    <span class="c1"># Predict using the trained model</span>
+    <span class="n">prediction</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">message_vector</span><span class="p">)</span>
+    <span class="k">return</span> <span class="s1">&#39;Spam&#39;</span> <span class="k">if</span> <span class="n">prediction</span> <span class="o">==</span> <span class="mi">1</span> <span class="k">else</span> <span class="s1">&#39;Ham&#39;</span>
 
-print("Model and vectorizer saved successfully!")</code></pre>
+<span class="c1"># Test the model with a new message</span>
+<span class="n">new_message</span> <span class="o">=</span> <span class="s2">&quot;Congratulations! You&#39;ve won a $1000 gift card! Claim your prize now by clicking this link: [link]. Hurry, offer expires soon!&quot;</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">predict_spam</span><span class="p">(</span><span class="n">new_message</span><span class="p">))</span>
+
+<span class="kn">import</span> <span class="nn">joblib</span>
+
+<span class="c1"># Save the model</span>
+<span class="n">joblib</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="s1">&#39;spam_detector_model.pkl&#39;</span><span class="p">)</span>
+
+<span class="c1"># Save the vectorizer</span>
+<span class="n">joblib</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">vectorizer</span><span class="p">,</span> <span class="s1">&#39;vectorizer.pkl&#39;</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Model and vectorizer saved successfully!&quot;</span><span class="p">)</span></code></pre>
 <p>ومن <a href="https://github.com/Limbo0x01/AI-hacking-01-AI-hacking-spam_detector_webapp">هنا </a>يمكنك تحميل موقع الويب جاهز للاستخدام <br/><br/>اليك الشكل النهائي:<br/>
 <br/>
 <img alt="ezgif-1-1036522ef8.gif" loading="lazy" src="img-08.gif" width="800" height="335"/>

@@ -112,12 +112,12 @@ Transformer Networks<br/><br/><p><br/>
 </p>
 <br/>
 <br/>
-<pre dir="ltr"><code>def x(a, b):
-    y= a + b
-    return y
+<pre dir="ltr"><code><span class="k">def</span> <span class="nf">x</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
+    <span class="n">y</span><span class="o">=</span> <span class="n">a</span> <span class="o">+</span> <span class="n">b</span>
+    <span class="k">return</span> <span class="n">y</span>
 
-result = x(5, 2)
-print(result)</code></pre>
+<span class="n">result</span> <span class="o">=</span> <span class="n">x</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="p">)</span></code></pre>
 <p><br/>
 وفي عالم الرياضيات هي مجرد ايضا داله لها مدخلات ولها مخرجات.<br/>
 <br/>
@@ -185,9 +185,9 @@ print(result)</code></pre>
 <code><br/>
 pip install torch torchvision torchaudio<br/>
 pip install torch torchvision torchaudio --index-url [URL]https://download.pytorch.org/whl/cu118[/URL]<br/>
-</code><br/><br/><pre dir="ltr"><code>import torch
-print(torch.__version__)
-print("CUDA available:", torch.cuda.is_available())</code></pre>
+</code><br/><br/><pre dir="ltr"><code><span class="kn">import</span> <span class="nn">torch</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">__version__</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;CUDA available:&quot;</span><span class="p">,</span> <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">is_available</span><span class="p">())</span></code></pre>
 <br/>
 <p><br/>
 <p><br/>
@@ -202,83 +202,83 @@ print("CUDA available:", torch.cuda.is_available())</code></pre>
 <br/>
 </p>
 <br/><br/><b id="1-import-required-libraries">1. Import Required Libraries</b>​<br/>
-<pre dir="ltr"><code>import torch
-import torch.nn as nn
-import torch.optim as optim
-from torchvision import datasets, transforms</code></pre>
-<br/><br/><b id="2-define-the-data-loading">2. Define the Data Loading</b>​<br/><br/><pre dir="ltr"><code># Transform to flatten images and normalize them
+<pre dir="ltr"><code><span class="kn">import</span> <span class="nn">torch</span>
+<span class="kn">import</span> <span class="nn">torch.nn</span> <span class="k">as</span> <span class="nn">nn</span>
+<span class="kn">import</span> <span class="nn">torch.optim</span> <span class="k">as</span> <span class="nn">optim</span>
+<span class="kn">from</span> <span class="nn">torchvision</span> <span class="kn">import</span> <span class="n">datasets</span><span class="p">,</span> <span class="n">transforms</span></code></pre>
+<br/><br/><b id="2-define-the-data-loading">2. Define the Data Loading</b>​<br/><br/><pre dir="ltr"><code><span class="c1"># Transform to flatten images and normalize them</span>
 
-transform = transforms.Compose([transforms.ToTensor(), transforms.Normalize((0.5,), (0.5,))])
-
-
-
-# Download and load training and test data
-
-train_dataset = datasets.MNIST(root='./data', train=True, transform=transform, download=True)
-
-test_dataset = datasets.MNIST(root='./data', train=False, transform=transform, download=True)
+<span class="n">transform</span> <span class="o">=</span> <span class="n">transforms</span><span class="o">.</span><span class="n">Compose</span><span class="p">([</span><span class="n">transforms</span><span class="o">.</span><span class="n">ToTensor</span><span class="p">(),</span> <span class="n">transforms</span><span class="o">.</span><span class="n">Normalize</span><span class="p">((</span><span class="mf">0.5</span><span class="p">,),</span> <span class="p">(</span><span class="mf">0.5</span><span class="p">,))])</span>
 
 
 
-train_loader = torch.utils.data.DataLoader(train_dataset, batch_size=64, shuffle=True)
+<span class="c1"># Download and load training and test data</span>
 
-test_loader = torch.utils.data.DataLoader(test_dataset, batch_size=1000, shuffle=False)</code></pre>
+<span class="n">train_dataset</span> <span class="o">=</span> <span class="n">datasets</span><span class="o">.</span><span class="n">MNIST</span><span class="p">(</span><span class="n">root</span><span class="o">=</span><span class="s1">&#39;./data&#39;</span><span class="p">,</span> <span class="n">train</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">transform</span><span class="o">=</span><span class="n">transform</span><span class="p">,</span> <span class="n">download</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="n">test_dataset</span> <span class="o">=</span> <span class="n">datasets</span><span class="o">.</span><span class="n">MNIST</span><span class="p">(</span><span class="n">root</span><span class="o">=</span><span class="s1">&#39;./data&#39;</span><span class="p">,</span> <span class="n">train</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">transform</span><span class="o">=</span><span class="n">transform</span><span class="p">,</span> <span class="n">download</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+
+
+<span class="n">train_loader</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">utils</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">DataLoader</span><span class="p">(</span><span class="n">train_dataset</span><span class="p">,</span> <span class="n">batch_size</span><span class="o">=</span><span class="mi">64</span><span class="p">,</span> <span class="n">shuffle</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="n">test_loader</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">utils</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">DataLoader</span><span class="p">(</span><span class="n">test_dataset</span><span class="p">,</span> <span class="n">batch_size</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span> <span class="n">shuffle</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></code></pre>
 <br/>
 <p><br/>
 هنا سيقوم هذا الجزء من الكود بتحميل الـ Dataset  تلقائيا على حاسوبك إذا لم تكن موجودة من قبل.<br/><br/></p>
 <br/><br/><b id="3-define-the-single-perceptron-model">3. Define the Single Perceptron Model</b>​<br/>
-A single-layer perceptron is essentially a linear layer:<br/><br/><pre dir="ltr"><code>class SingleLayerPerceptron(nn.Module):
-    def __init__(self, input_size, num_classes):
-        super(SingleLayerPerceptron, self).__init__()
-        self.linear = nn.Linear(input_size, num_classes)
-    def forward(self, x):
-        return self.linear(x)</code></pre>
+A single-layer perceptron is essentially a linear layer:<br/><br/><pre dir="ltr"><code><span class="k">class</span> <span class="nc">SingleLayerPerceptron</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
+    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">input_size</span><span class="p">,</span> <span class="n">num_classes</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">(</span><span class="n">SingleLayerPerceptron</span><span class="p">,</span> <span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">linear</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">input_size</span><span class="p">,</span> <span class="n">num_classes</span><span class="p">)</span>
+    <span class="k">def</span> <span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">linear</span><span class="p">(</span><span class="n">x</span><span class="p">)</span></code></pre>
 <p><br/>
 <p>حجم الصور في مجموعة بيانات <b>MNIST</b> هو 28 بكسل × 28 بكسل. أما المخرجات فهي عبارة عن 10 احتمالات تمثل الأرقام من 0 إلى 9. كل صورة في هذه المجموعة يتم تصنيفها إلى واحدة من هذه الأرقام.</p>
 <br/>
 </p>
-<br/><br/><b id="4-initialize-the-model-loss-function-and-optimizer">4. Initialize the Model, Loss Function, and Optimizer</b>​<br/><br/><pre dir="ltr"><code># Model parameters
+<br/><br/><b id="4-initialize-the-model-loss-function-and-optimizer">4. Initialize the Model, Loss Function, and Optimizer</b>​<br/><br/><pre dir="ltr"><code><span class="c1"># Model parameters</span>
 
-input_size = 28 * 28  # Each MNIST image is 28x28 pixels
+<span class="n">input_size</span> <span class="o">=</span> <span class="mi">28</span> <span class="o">*</span> <span class="mi">28</span>  <span class="c1"># Each MNIST image is 28x28 pixels</span>
 
-num_classes = 10      # 10 classes for digits 0-9
+<span class="n">num_classes</span> <span class="o">=</span> <span class="mi">10</span>      <span class="c1"># 10 classes for digits 0-9</span>
 
 
 
-# Model, loss, and optimizer
+<span class="c1"># Model, loss, and optimizer</span>
 
-model = SingleLayerPerceptron(input_size, num_classes)
+<span class="n">model</span> <span class="o">=</span> <span class="n">SingleLayerPerceptron</span><span class="p">(</span><span class="n">input_size</span><span class="p">,</span> <span class="n">num_classes</span><span class="p">)</span>
 
-criterion = nn.CrossEntropyLoss()
+<span class="n">criterion</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">CrossEntropyLoss</span><span class="p">()</span>
 
-optimizer = optim.SGD(model.parameters(), lr=0.01)</code></pre>
+<span class="n">optimizer</span> <span class="o">=</span> <span class="n">optim</span><span class="o">.</span><span class="n">SGD</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">parameters</span><span class="p">(),</span> <span class="n">lr</span><span class="o">=</span><span class="mf">0.01</span><span class="p">)</span></code></pre>
 <p><br/>
 حجم الصور في مجموعة بيانات <b>MNIST</b> هو 28 بكسل × 28 بكسل. أما المخرجات فهي عبارة عن 10 احتمالات تمثل الأرقام من 0 إلى 9. كل صورة في هذه المجموعة يتم تصنيفها إلى واحدة من هذه الأرقام.<br/>
 </p>
 <br/><br/><b id="5-training-loop">5. Training Loop</b>​<br/>
 <br/>
-<pre dir="ltr"><code># Training the mode l
-num_epochs = 100
-for epoch in range(num_epochs):
-    model.train()
-    total_loss = 0
+<pre dir="ltr"><code><span class="c1"># Training the mode l</span>
+<span class="n">num_epochs</span> <span class="o">=</span> <span class="mi">100</span>
+<span class="k">for</span> <span class="n">epoch</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">num_epochs</span><span class="p">):</span>
+    <span class="n">model</span><span class="o">.</span><span class="n">train</span><span class="p">()</span>
+    <span class="n">total_loss</span> <span class="o">=</span> <span class="mi">0</span>
 
-    for images, labels in train_loader:
-        # Flatten images
-        images = images.view(-1, 28 * 28)
+    <span class="k">for</span> <span class="n">images</span><span class="p">,</span> <span class="n">labels</span> <span class="ow">in</span> <span class="n">train_loader</span><span class="p">:</span>
+        <span class="c1"># Flatten images</span>
+        <span class="n">images</span> <span class="o">=</span> <span class="n">images</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">28</span> <span class="o">*</span> <span class="mi">28</span><span class="p">)</span>
 
-        # Forward pass
-        outputs = model(images)
-        loss = criterion(outputs, labels)
+        <span class="c1"># Forward pass</span>
+        <span class="n">outputs</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="n">images</span><span class="p">)</span>
+        <span class="n">loss</span> <span class="o">=</span> <span class="n">criterion</span><span class="p">(</span><span class="n">outputs</span><span class="p">,</span> <span class="n">labels</span><span class="p">)</span>
 
-        # Backward pass and optimization
-        optimizer.zero_grad()
-        loss.backward()
-        optimizer.step()
+        <span class="c1"># Backward pass and optimization</span>
+        <span class="n">optimizer</span><span class="o">.</span><span class="n">zero_grad</span><span class="p">()</span>
+        <span class="n">loss</span><span class="o">.</span><span class="n">backward</span><span class="p">()</span>
+        <span class="n">optimizer</span><span class="o">.</span><span class="n">step</span><span class="p">()</span>
 
-        total_loss += loss.item()
+        <span class="n">total_loss</span> <span class="o">+=</span> <span class="n">loss</span><span class="o">.</span><span class="n">item</span><span class="p">()</span>
 
-    print(f"Epoch [{epoch + 1}/{num_epochs}], Loss: {total_loss / len(train_loader):.4f}")</code></pre>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Epoch [</span><span class="si">{</span><span class="n">epoch</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">num_epochs</span><span class="si">}</span><span class="s2">], Loss: </span><span class="si">{</span><span class="n">total_loss</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="nb">len</span><span class="p">(</span><span class="n">train_loader</span><span class="p">)</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span></code></pre>
 <br/>
 <p><br/>
 وأخيرًا، نصل إلى مرحلة <b>التدريب</b>، التي تنقسم إلى جزئين. الجزء الأول هو عندما نقوم بتدريب النموذج وجعله يرى البيانات لأول مرة. لدينا أيضًا عدد الـ <b>epochs</b>، وهو عدد المرات التي نقوم فيها بتدريب النموذج، أو بمعنى آخر، عدد المرات التي نصحح فيها أخطاء النموذج خلال التدريب. كلما زاد هذا العدد، زادت دقة النموذج، ولكن إذا زاد العدد بشكل كبير، قد يؤدي ذلك إلى <b>التعلم الزائد</b>، حيث سيقوم النموذج بحفظ الصور بدلاً من فهم الأنماط (أي "حافظ مش فاهم").<br/>
@@ -288,25 +288,25 @@ for epoch in range(num_epochs):
 تذكر أنه في حالتنا، لدينا خلية واحدة فقط، لذلك سيكون تأثير عملية الـ <b>Backpropagation</b> صغيرًا نسبيًا ولكن ملاحظًا.<br/>
 </p>
 <br/><br/><b id="6-evaluation">6. Evaluation</b>​<br/>
-<pre dir="ltr"><code># Evaluate the model
-model.eval()
-correct = 0
-total = 0
+<pre dir="ltr"><code><span class="c1"># Evaluate the model</span>
+<span class="n">model</span><span class="o">.</span><span class="n">eval</span><span class="p">()</span>
+<span class="n">correct</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">total</span> <span class="o">=</span> <span class="mi">0</span>
 
-with torch.no_grad():
-    for images, labels in test_loader:
-        # Flatten images
-        images = images.view(-1, 28 * 28)
+<span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
+    <span class="k">for</span> <span class="n">images</span><span class="p">,</span> <span class="n">labels</span> <span class="ow">in</span> <span class="n">test_loader</span><span class="p">:</span>
+        <span class="c1"># Flatten images</span>
+        <span class="n">images</span> <span class="o">=</span> <span class="n">images</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">28</span> <span class="o">*</span> <span class="mi">28</span><span class="p">)</span>
 
-        # Predictions
-        outputs = model(images)
-        _, predicted = torch.max(outputs.data, 1)
+        <span class="c1"># Predictions</span>
+        <span class="n">outputs</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="n">images</span><span class="p">)</span>
+        <span class="n">_</span><span class="p">,</span> <span class="n">predicted</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">outputs</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
 
-        total += labels.size(0)
-        correct += (predicted == labels).sum().item()
+        <span class="n">total</span> <span class="o">+=</span> <span class="n">labels</span><span class="o">.</span><span class="n">size</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+        <span class="n">correct</span> <span class="o">+=</span> <span class="p">(</span><span class="n">predicted</span> <span class="o">==</span> <span class="n">labels</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">.</span><span class="n">item</span><span class="p">()</span>
 
-accuracy = 100 * correct / total
-print(f"Test Accuracy: {accuracy:.2f}%")</code></pre>
+<span class="n">accuracy</span> <span class="o">=</span> <span class="mi">100</span> <span class="o">*</span> <span class="n">correct</span> <span class="o">/</span> <span class="n">total</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Test Accuracy: </span><span class="si">{</span><span class="n">accuracy</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">%&quot;</span><span class="p">)</span></code></pre>
 <p><br/>
 <b>بعد ذلك، يأتي تقييم النموذج من حيث الدقة، وعدد مرات التخمين الصحيح و التخمين الخطأ. نقوم بحساب نسبة الدقة عن طريق مقارنة المخرجات التي تنبأ بها النموذج مع النتائج الفعلية. على سبيل المثال، إذا كانت الصورة التي دخلت للنموذج هي رقم 3، وكان النموذج قد توقع الرقم 3 أيضًا، فهذا يعتبر تخمينًا صحيحًا.<br/>
 <br/>
@@ -339,9 +339,9 @@ print(f"Test Accuracy: {accuracy:.2f}%")</code></pre>
 <br/><br/></p>
 <br/><br/><b id="save-the-model"><b><b>Save the Model</b></b></b><br/>
 <br/>
-<pre dir="ltr"><code># Save the model
-torch.save(model.state_dict(), 'mnist_single_perceptron.pth')
-print("Model saved as 'mnist_single_perceptron.pth'.")</code></pre>
+<pre dir="ltr"><code><span class="c1"># Save the model</span>
+<span class="n">torch</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">state_dict</span><span class="p">(),</span> <span class="s1">&#39;mnist_single_perceptron.pth&#39;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Model saved as &#39;mnist_single_perceptron.pth&#39;.&quot;</span><span class="p">)</span></code></pre>
 <br/><br/><p><br/>
 <br/>
 <p><b>وأخيرًا، بعد إتمام عملية التدريب، نقوم بحفظ النموذج لاستخدامه لاحقًا. سأقوم بإرفاق النموذج الخاص بي بحيث يمكنك تجربته وهذه صورة منه.</b><br/>

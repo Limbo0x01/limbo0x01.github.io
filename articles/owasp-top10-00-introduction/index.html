@@ -83,19 +83,19 @@ HTML Injection​</span><p>هيا لنبدأ في توضيح النوع الأو
 <br/>
 فقط قمت بإنشاء ملف HTML.php ووضعة في مسار ال Apache server وقمت بتشغيله عبر المتصفح .</p>
 <br/>
-<pre dir="ltr"><code>&lt;html&gt;
+<pre dir="ltr"><code><span class="p">&lt;</span><span class="nt">html</span><span class="p">&gt;</span>
 
 
-&lt;body&gt;
+<span class="p">&lt;</span><span class="nt">body</span><span class="p">&gt;</span>
 
     Welcome :
-    &lt;?php
-        echo $_REQUEST['username'];
-    ?&gt;
+    <span class="cp">&lt;?php</span>
+        <span class="k">echo</span> <span class="nv">$_REQUEST</span><span class="p">[</span><span class="s1">&#39;username&#39;</span><span class="p">];</span>
+    <span class="cp">?&gt;</span>
     !
-&lt;/body&gt;
+<span class="p">&lt;/</span><span class="nt">body</span><span class="p">&gt;</span>
 
-&lt;/html&gt;</code></pre>
+<span class="p">&lt;/</span><span class="nt">html</span><span class="p">&gt;</span></code></pre>
 <p>هذا الكود البسيط فقط يقوم بأخذ قيمة داخل المتغير username ويعرضها مرة اخرى على الشاشة فقط .<br/><br/><img alt="Screen Shot 2019-08-06 at 12.46.39 PM.png" loading="lazy" src="img-08.png" width="1375" height="324"/>
 <br/>
 <br/>
@@ -104,7 +104,7 @@ HTML Injection​</span><p>هيا لنبدأ في توضيح النوع الأو
 <br/>
 تم طباعة الكلمة علي الشاشة .. همممم حسنا دعونا نجرب مره اخري لكن مع  سطر HTML بسيط .</p>
 <br/>
-<pre dir="ltr"><code>&lt;h1&gt; Nakerah.! &lt;/h1&gt;</code></pre>
+<pre dir="ltr"><code><span class="p">&lt;</span><span class="nt">h1</span><span class="p">&gt;</span> Nakerah.! <span class="p">&lt;/</span><span class="nt">h1</span><span class="p">&gt;</span></code></pre>
 <p><br/>
 <img alt="Screen Shot 2019-08-06 at 12.52.14 PM.png" loading="lazy" src="img-10.png" width="1278" height="337"/>
 <br/>

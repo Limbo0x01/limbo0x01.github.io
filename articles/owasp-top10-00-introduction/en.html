@@ -49,25 +49,25 @@
 <p>Let's look at a very simple example.</p>
 <img alt="Screenshot" loading="lazy" src="img-07.png" width="1440" height="900"/>
 <p>I just created a file called HTML.php, put it in the Apache server's directory and opened it in the browser.</p>
-<pre dir="ltr"><code>&lt;html&gt;
+<pre dir="ltr"><code><span class="p">&lt;</span><span class="nt">html</span><span class="p">&gt;</span>
 
 
-&lt;body&gt;
+<span class="p">&lt;</span><span class="nt">body</span><span class="p">&gt;</span>
 
     Welcome :
-    &lt;?php
-        echo $_REQUEST['username'];
-    ?&gt;
+    <span class="cp">&lt;?php</span>
+        <span class="k">echo</span> <span class="nv">$_REQUEST</span><span class="p">[</span><span class="s1">&#39;username&#39;</span><span class="p">];</span>
+    <span class="cp">?&gt;</span>
     !
-&lt;/body&gt;
+<span class="p">&lt;/</span><span class="nt">body</span><span class="p">&gt;</span>
 
-&lt;/html&gt;</code></pre>
+<span class="p">&lt;/</span><span class="nt">html</span><span class="p">&gt;</span></code></pre>
 <p>This simple code takes the value of the <code>username</code> variable and prints it back on the screen.</p>
 <img alt="Screenshot" loading="lazy" src="img-08.png" width="1375" height="324"/>
 <p>I gave the variable a value, and it was printed on the screen, as you can see.</p>
 <img alt="Screenshot" loading="lazy" src="img-09.png" width="1373" height="275"/>
 <p>The word was printed. Hmm, OK, let's try again, this time with a simple line of HTML.</p>
-<pre dir="ltr"><code>&lt;h1&gt; Nakerah.! &lt;/h1&gt;</code></pre>
+<pre dir="ltr"><code><span class="p">&lt;</span><span class="nt">h1</span><span class="p">&gt;</span> Nakerah.! <span class="p">&lt;/</span><span class="nt">h1</span><span class="p">&gt;</span></code></pre>
 <img alt="Screenshot" loading="lazy" src="img-10.png" width="1278" height="337"/>
 <p>The change really was applied to the page. Let's look at the page source in the browser. There it is!</p>
 <img alt="Screenshot" loading="lazy" src="img-11.png" width="1312" height="530"/>

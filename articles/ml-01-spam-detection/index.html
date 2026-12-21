@@ -1,18 +1,31 @@
 <!DOCTYPE html>
+
 <html lang="ar">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Machine learning: spam detection · Ahmed Attia</title>
-<link rel="stylesheet" href="../../style.css">
+<link href="../../style.css" rel="stylesheet"/>
 </head>
 <body>
-
 <header lang="en">
-  <h1>Machine learning: spam detection</h1>
-  <p>by Ahmed Attia (MrLimbo) · January 2025 · <a href="en.html">English</a></p>
+<h1>Machine learning: spam detection</h1>
+<p>by Ahmed Attia (MrLimbo) · January 2025 · <a href="en.html">English</a></p>
 </header>
-
+<nav aria-label="Contents" class="toc" dir="rtl" lang="ar">
+<ul>
+<li><a href="#1-data-collection-and-preprocessing">1. Data Collection and Preprocessing</a>
+</li>
+<li><a href="#2-text-preprocessing">2. Text Preprocessing</a>
+</li>
+<li><a href="#3-feature-extraction">3. Feature Extraction</a>
+</li>
+<li><a href="#4-model-training">4. Model Training</a>
+</li>
+<li><a href="#5-evaluate-the-model">5. Evaluate the Model</a>
+</li>
+</ul>
+</nav>
 <main class="article" dir="rtl">
 <p><p>اتفقنا مسبقا ان ال <b>Machine Learning</b> هو فرع من الذكاء الاصطناعي يستخدم خوارزميات تسمح للأنظمة بالتعلم وتحسين أدائها من خلال بيانات معطاة لها، دون الحاجة إلى برمجة صريحة.<br/>
 <br/>
@@ -31,17 +44,13 @@
 سنقوم اولا بتحميل بعض المكتبات الضرورية للـ Python3.11  :</p>
 </p>
 <br/>
-
-
-
 <pre dir="ltr"><code>pip install pandas scikit-learn nltk numpy</code></pre>
-
 <p><br/>
 </p>
 <br/>
-<b>1. Data Collection and Preprocessing</b>​<p>الخطوة الاولى كما اتفقنا مسبقا هي جمع البيانات التي سنقوم بتدريب الذكاء الاصطناعي عليها، من الطبيعي ان تكون كمية كبيرة من الرسائل وتكون ايضا مصنفة، SPAM    او رسائل عادية غير ضارة HAM.<br/>
+<b id="1-data-collection-and-preprocessing">1. Data Collection and Preprocessing</b>​<p>الخطوة الاولى كما اتفقنا مسبقا هي جمع البيانات التي سنقوم بتدريب الذكاء الاصطناعي عليها، من الطبيعي ان تكون كمية كبيرة من الرسائل وتكون ايضا مصنفة، SPAM    او رسائل عادية غير ضارة HAM.<br/>
 <br/>
-هذا مثال لبعض من الرسائل التي يمكننا العمل  عليها، يمكنك تحميلها من <a href="https://www.kaggle.com/datasets/uciml/sms-spam-collection-dataset">هنا</a>.<br/><br/><img alt="Screenshot 2025-01-18 080308.png" loading="lazy" src="img-01.png"/>
+هذا مثال لبعض من الرسائل التي يمكننا العمل  عليها، يمكنك تحميلها من <a href="https://www.kaggle.com/datasets/uciml/sms-spam-collection-dataset">هنا</a>.<br/><br/><img alt="Screenshot 2025-01-18 080308.png" loading="lazy" src="img-01.png" width="1310" height="361"/>
 <br/>
 <br/>
 <p>عادةً ما تحتوي مجموعة البيانات هذه على عمودين:<br/>
@@ -52,9 +61,6 @@
 </p>
 <br/><br/></p>
 <br/>
-
-
-
 <pre dir="ltr"><code>import pandas as pd
 import numpy as np
 
@@ -63,17 +69,14 @@ data = pd.read_csv('spam.csv', encoding='latin-1')
 
 # Display the first few rows of the dataset
 print(data.head())</code></pre>
-
 <p>سنلاحظ أن هذا هو شكل المف بإستخدام البايثون.<br/>
 .<br/>
-
-
-<img alt="Screenshot 2025-01-17 191318.png" loading="lazy" src="img-02.png"/>
+<img alt="Screenshot 2025-01-17 191318.png" loading="lazy" src="img-02.png" width="824" height="197"/>
 <br/>
 <br/>
 .</p>
 <br/>
-<b> 2. Text Preprocessing</b>​<p><br/>
+<b id="2-text-preprocessing"> 2. Text Preprocessing</b>​<p><br/>
 <br/>
 لكن قبل تدريب النموذج، تحتاج إلى معالجة هذة الرسائل اولا، لانها في الاغلب ليست كلها واضحه، والاهم من كميه البيانات المدخلة هو جودتها .. تذكر دائما garbage in garbage out.<br/>
 <br/>
@@ -85,9 +88,6 @@ print(data.head())</code></pre>
 <br/>
 .</p>
 <br/>
-
-
-
 <pre dir="ltr"><code>import re
 import nltk
 from nltk.corpus import stopwords
@@ -116,28 +116,20 @@ data['v2'] = data['v2'].apply(preprocess_text)
 
 # Display the cleaned data
 print(data.head())</code></pre>
-
 <p>وكما تلاحظ في الصورة قمنا بمعالجة الرسائل بشكل واضح.<br/>
 قبل المعالجة:<br/>
 <br/>
-
-
-<img alt="Screenshot 2025-01-17 191318.png" loading="lazy" src="img-03.png"/>
+<img alt="Screenshot 2025-01-17 191318.png" loading="lazy" src="img-03.png" width="824" height="197"/>
 <br/>
 <br/>
 بعد المعالجة:​<br/>
-
-
-<img alt="Screenshot 2025-01-17 191441.png" loading="lazy" src="img-04.png"/>
+<img alt="Screenshot 2025-01-17 191441.png" loading="lazy" src="img-04.png" width="821" height="486"/>
 <br/>
 </p>
 <br/>
-<b>3. Feature Extraction</b>​<p>عندما نقوم بالتعامل مع نصوص باستخدام  Machine Learning models ، من الضروري تحويل النص إلى ارقام، لأن هذة الـ Models  تعمل وتفهم بالأرقام، وبالطبع لا تفهم النصوص Text   . هناك طريقتان مستخدمتان على نطاق واسع من scikit-learn لهذا الغرض هما CountVectorizer وTfidfVectorizer. و " scikit-learn" هي من الاساس مكتبة Machine Learning مفتوحة المصدر بلغة Python. وهي توفر أدوات بسيطة وفعّالة لاستخراج البيانات وتحليلها، وهي مبنية على مكتبات بايثون الشهيرة مثل NumPy، وقت اتفقنا مسبقا اننا سنقوم بإستخدام هذه المكتبات لسهوله التعامل معها.<br/><br/>دعونا نلقي نظرة سريعة عن فكرة تحويل النصوص الى ارقام اولا.</p>
+<b id="3-feature-extraction">3. Feature Extraction</b>​<p>عندما نقوم بالتعامل مع نصوص باستخدام  Machine Learning models ، من الضروري تحويل النص إلى ارقام، لأن هذة الـ Models  تعمل وتفهم بالأرقام، وبالطبع لا تفهم النصوص Text   . هناك طريقتان مستخدمتان على نطاق واسع من scikit-learn لهذا الغرض هما CountVectorizer وTfidfVectorizer. و " scikit-learn" هي من الاساس مكتبة Machine Learning مفتوحة المصدر بلغة Python. وهي توفر أدوات بسيطة وفعّالة لاستخراج البيانات وتحليلها، وهي مبنية على مكتبات بايثون الشهيرة مثل NumPy، وقت اتفقنا مسبقا اننا سنقوم بإستخدام هذه المكتبات لسهوله التعامل معها.<br/><br/>دعونا نلقي نظرة سريعة عن فكرة تحويل النصوص الى ارقام اولا.</p>
 <br/>
 <br/>
-
-
-
 <pre dir="ltr"><code>from sklearn.feature_extraction.text import TfidfVectorizer
 
 # Sample messages
@@ -147,10 +139,7 @@ messages = ["Congratulations! You've won a prize.", "Hi, how are you?"]
 vectorizer = TfidfVectorizer()
 X = vectorizer.fit_transform(messages)
 print(X.toarray())  # Transformed text features</code></pre>
-
-
-
-<img alt="Screenshot 2025-01-18 072251.png" loading="lazy" src="img-05.png"/>
+<img alt="Screenshot 2025-01-18 072251.png" loading="lazy" src="img-05.png" width="1082" height="468"/>
 <br/>
 <p><br/>
 <br/>
@@ -180,9 +169,6 @@ print(X.toarray())  # Transformed text features</code></pre>
 = أما عند إزالة كلمة "<b>الكبيرة</b>"، يبقى المعنى واضحًا: "الشجرة في الحديقة تعطي ظلاً واسعاً."<br/><br/><p>لذا هنا ستقوم المكتبة بإعطاء الكلمات ارقام وقيم حسب كل كلمة في الجملة وموقعها واهميتها..<br/>
 </p>
 <br/>
-
-
-
 <pre dir="ltr"><code>from sklearn.feature_extraction.text import TfidfVectorizer
 
 # Convert text to numerical features using TF-IDF
@@ -191,20 +177,16 @@ X = vectorizer.fit_transform(data['v2']).toarray()
 
 # Labels: spam or ham
 y = data['v1'].map({'ham': 0, 'spam': 1}).values</code></pre>
-
 <p>وكما ترون، الضار يشار له بالرقم 1 اما الرسائل العادية يشار لها بالرقم 0 ..<br/>
 </p>
 </p>
 <br/>
-<b>4. Model Training</b>​<p><br/>
+<b id="4-model-training">4. Model Training</b>​<p><br/>
 <br/>
 بعد ذلك، يمكننا تدريب نموذج التعلم الآلي. سنستخدم خوارزمية شائعة مثل Naive Bayes. يمكنك أيضًا استخدام خوارزميات أخرى مثل Logistic Regression أو SVM.<br/>
 <br/>
 </p>
 <br/>
-
-
-
 <pre dir="ltr"><code>from sklearn.model_selection import train_test_split
 from sklearn.naive_bayes import MultinomialNB
 from sklearn.metrics import accuracy_score, confusion_matrix, classification_report
@@ -222,20 +204,16 @@ from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_sc
 
 # Predict the test set
 y_pred = model.predict(X_test)</code></pre>
-
 <p><br/>
 الان وبعد ان قمنا بتدريب النموزج ، يجب علينا فعل شيئين آخرين وهما الاول:<br/>
 معرفة دقة وكفائة النموزج<br/>
 وثانيا تجربتة للتأكد<br/>
 </p>
 <br/>
-<b>5. Evaluate the Model</b>​<p><br/>
+<b id="5-evaluate-the-model">5. Evaluate the Model</b>​<p><br/>
 يعد تقييم نموذج التعلم الآلي أمرًا بالغ الأهمية لفهم أدائه. فيما يلي الخطوات الرئيسية لتقييم نموذج اكتشاف البريد العشوائي:</p>
 <br/>
 <br/>
-
-
-
 <pre dir="ltr"><code># Calculate evaluation metrics
 accuracy = accuracy_score(y_test, y_pred)
 precision = precision_score(y_test, y_pred)
@@ -255,10 +233,7 @@ from sklearn.metrics import classification_report
 #Generate classification report
 report = classification_report(y_test, y_pred, target_names=["Ham", "Spam"])
 print(report)</code></pre>
-
-
-
-<img alt="Screenshot 2025-01-18 074430.png" loading="lazy" src="img-06.png"/>
+<img alt="Screenshot 2025-01-18 074430.png" loading="lazy" src="img-06.png" width="881" height="413"/>
 <br/>
 <br/>
 <p>هذه هي الارقام التي قدمها الي نموزجي دعونا نشرحها بالتفصيل.<br/>
@@ -306,7 +281,6 @@ False Negatives (FN): 10 (Spam messages incorrectly classified as ham)</b><br/>
 # Test the model with a new message
 new_message = "Congratulations! You've won a $1000 gift card! Claim your prize now by clicking this link: [link]. Hurry, offer expires soon!"
 print(predict_spam(new_message))</code></pre>
-
 <p>هذه هي الرسالة التي نود ان نختبرها، للعلم هو لم يرى ابدا هذه الرساله سواء خلال التدريب او الاختباار.. لنرى كيف سيفكر<br/>
 </p>
 <br/>
@@ -318,14 +292,10 @@ print(predict_spam(new_message))</code></pre>
 
 
 </blockquote>
-
-<img alt="Screenshot 2025-01-18 075024.png" loading="lazy" src="img-07.png"/>
+<img alt="Screenshot 2025-01-18 075024.png" loading="lazy" src="img-07.png" width="1980" height="850"/>
 <br/><br/><p>والان مبروك قمنا بصناعة اول موديل يخدمنا في هذا المجال، لكن دعونا نجعل الامور افضل قليلا، لذا لنحفظ الموديل الذي قمنا بتدريبه ونقم بعمل موقع يستخدم هذا الموديل.<br/>
 </p>
 <br/>
-
-
-
 <pre dir="ltr"><code>import joblib
 
 # Save the model
@@ -335,15 +305,11 @@ joblib.dump(model, 'spam_detector_model.pkl')
 joblib.dump(vectorizer, 'vectorizer.pkl')
 
 print("Model and vectorizer saved successfully!")</code></pre>
-
 <p>وبعد ان تم حفظ المودل تحت اسم spam_detector_model.pkl و 'vectorizer.pkl لنقم بعمل موقع بسيط يقوم بإستخدام الموديل الذي تم تدريبة عوضا عن تشغيل الكود كل مره...<br/>
 <br/>
 اليك الكود النهائي للموديل بأكمله:<br/>
 </p>
 <br/>
-
-
-
 <pre dir="ltr"><code>import pandas as pd
 import numpy as np
 
@@ -452,22 +418,17 @@ joblib.dump(model, 'spam_detector_model.pkl')
 joblib.dump(vectorizer, 'vectorizer.pkl')
 
 print("Model and vectorizer saved successfully!")</code></pre>
-
 <p>ومن <a href="https://github.com/Limbo0x01/AI-hacking-01-AI-hacking-spam_detector_webapp">هنا </a>يمكنك تحميل موقع الويب جاهز للاستخدام <br/><br/>اليك الشكل النهائي:<br/>
 <br/>
-
-
-<img alt="ezgif-1-1036522ef8.gif" loading="lazy" src="img-08.gif"/>
+<img alt="ezgif-1-1036522ef8.gif" loading="lazy" src="img-08.gif" width="800" height="335"/>
 <br/>
 </p>
 <br/>
 ونراكم في الدرس القادم.​<p><br/>
 </p>
 </main>
-
 <footer lang="en">
-  <a href="../../">HOME</a> • <a href="../../#articles">ARTICLES</a> • <a href="https://nakerah.net/community/resources/01-machine-learning-spam-detection.270/">ORIGINAL ON NAKERAH</a>
+<a href="../../">HOME</a> • <a href="../../#articles">ARTICLES</a> • <a href="https://nakerah.net/community/resources/01-machine-learning-spam-detection.270/">ORIGINAL ON NAKERAH</a>
 </footer>
-
 </body>
 </html>

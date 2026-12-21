@@ -1,20 +1,37 @@
 <!DOCTYPE html>
+
 <html lang="ar">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Machine learning: neural networks, predicting digits · Ahmed Attia</title>
-<link rel="stylesheet" href="../../style.css">
+<link href="../../style.css" rel="stylesheet"/>
 </head>
 <body>
-
 <header lang="en">
-  <h1>Machine learning: neural networks, predicting digits</h1>
-  <p>by Ahmed Attia (MrLimbo) · January 2025 · <a href="en.html">English</a></p>
+<h1>Machine learning: neural networks, predicting digits</h1>
+<p>by Ahmed Attia (MrLimbo) · January 2025 · <a href="en.html">English</a></p>
 </header>
-
+<nav aria-label="Contents" class="toc" dir="rtl" lang="ar">
+<ul>
+<li><a href="#neural-networks">الشبكات العصبية (Neural Networks)</a>
+</li>
+<li><a href="#the-idea-behind-neural-networks">مفهوم الـ Neural Networks</a>
+</li>
+<li><a href="#mnist">MNIST</a>
+<ul>
+<li><a href="#1-import-required-libraries">1. Import Required Libraries</a></li>
+<li><a href="#2-define-the-data-loading">2. Define the Data Loading</a></li>
+<li><a href="#3-define-the-single-perceptron-model">3. Define the Single Perceptron Model</a></li>
+<li><a href="#4-initialize-the-model-loss-function-and-optimizer">4. Initialize the Model, Loss Function, and Optimizer</a></li>
+<li><a href="#5-training-loop">5. Training Loop</a></li>
+<li><a href="#6-evaluation">6. Evaluation</a></li>
+<li><a href="#save-the-model">Save the Model</a></li>
+</ul></li>
+</ul>
+</nav>
 <main class="article" dir="rtl">
-<b><b> Neural Networks </b>الشبكات العصبية </b>​<br/>
+<b id="neural-networks"><b> Neural Networks </b>الشبكات العصبية </b>​<br/>
 <p>وصلنا للمثال الثاني وهوا الشبكات العصبية، وبدون تفيكر الخلايا العصبية هي احد العوامل الاساسيه التي انشأت مفهوم "ألذكاء الاصطناعي".<br/><br/>في هذا الدرس سنقوم ببناء الخلية العصبية من الصفر حتى نجعلها تقوم بوظييفه معينه وليكن تخمين الارقام المكتوبة يدويا.<br/>
 والتطبيقات للخلايا العصبية لا تقتصر على هذا فقط اليك بعض الامثلة.<br/>
 <br/>
@@ -77,7 +94,7 @@
 الـ Anomaly Detection : تحديد الأنماط غير العادية في حركة المرور على الشبكة.<br/>
 الـ Phishing Detection : تصنيف رسائل البريد الإلكتروني ومواقع الويب على أنها آمنة أو ضارة.<br/>
 اختبار قوة كلمة المرور: تقييم واقتراح كلمات مرور آمنة.</p>
-<br/><br/><b>Neural Networksمفهوم الـ</b>​<br/><br/><img alt="1737265086206.png" loading="lazy" src="img-01.png"/>
+<br/><br/><b id="the-idea-behind-neural-networks">Neural Networksمفهوم الـ</b>​<br/><br/><img alt="1737265086206.png" loading="lazy" src="img-01.png" width="975" height="548"/>
 <br/><br/><p>من المرجع انك قمت بروئة مثل هذا النمط من قبل، لا تقلق الامر بسيط.<br/><br/>الشبكات العصبية هي نماذج حسابية مستوحاة من الدماغ البشري، وتستخدم على نطاق واسع في مجالات مختلفة ذكرت من قبل. وفيما يلي الأنواع الرئيسية للشبكات العصبية:</p>
 <br/><br/><b>Feedforward Neural Networks (FNN)</b><br/>
 <br/>
@@ -95,16 +112,12 @@ Transformer Networks<br/><br/><p><br/>
 </p>
 <br/>
 <br/>
-
-
-
 <pre dir="ltr"><code>def x(a, b):
     y= a + b
     return y
 
 result = x(5, 2)
 print(result)</code></pre>
-
 <p><br/>
 وفي عالم الرياضيات هي مجرد ايضا داله لها مدخلات ولها مخرجات.<br/>
 <br/>
@@ -112,17 +125,13 @@ print(result)</code></pre>
 </p>
 <br/>
 <br/>
-
-
-<img alt="1737265104504.png" loading="lazy" src="img-02.png"/>
+<img alt="1737265104504.png" loading="lazy" src="img-02.png" width="975" height="427"/>
 <br/><br/><p><br/>
 <br/>
 هذاهو شكل ابسط مكون للـ Neural Networks وتسمى Perceptron  وفي الواقع هي اشبه في شكلها وطريقة اتصالها وايضا عملها بالخلايا العصبية للإنسان..<br/>
 </p>
 <br/>
-
-
-<img alt="1737265127055.png" loading="lazy" src="img-03.png"/>
+<img alt="1737265127055.png" loading="lazy" src="img-03.png" width="975" height="611"/>
 <br/>
 <p><br/>
 من الخصائص الأساسية في الشبكات العصبية التي يجب أن تعرفها جيدًا هي أن كل <b>إدخال (input)</b> يحمل قيمة، وكل <b>إدخال</b> متصل بالخلية العصبية عبر اتصال معين (الذي يظهر باللون الأزرق في الصورة). هذا الاتصال يحمل أيضًا قيمة تسمى <b>الوزن (weight)</b>، بينما الخلية نفسها في مثالنا هي <b>Perceptron</b> وتحمل قيمة تُسمى <b>الانحياز (bias)</b>، التي تظهر في الصورة وتقدر بـ 0.6.<br/>
@@ -139,9 +148,7 @@ print(result)</code></pre>
 </p>
 <br/>
 <br/>
-
-
-<img alt="1737265133643.png" loading="lazy" src="img-04.png"/>
+<img alt="1737265133643.png" loading="lazy" src="img-04.png" width="975" height="553"/>
 <br/>
 <p><br/>
 افترض أنك تحاول إصابة الدبابة البرتقالية الموجودة على اليمين. في بداية اللعبة، وبالضبط في المرة الأولى، يكون لديك موقع عشوائي، واتجاه فوهة المدفع موجه بشكل عشوائي أيضًا، بالإضافة إلى قوة ضربة عشوائية. لذلك، احتمالية إصابة الهدف ستكون ضئيلة.<br/>
@@ -151,9 +158,7 @@ print(result)</code></pre>
 <b>ملاحظة:</b> إذا اعتمدنا على متغير واحد فقط، مثل قوة الضربة، فقد تصيب الهدف بعد عدة محاولات. لكن الدقة ستظل ضعيفة، وإذا تحرك الهدف، ستكون الإصابة صعبة جدًا.<br/>
 </p>
 <br/>
-
-
-<img alt="1737265331388.png" loading="lazy" src="img-05.png"/>
+<img alt="1737265331388.png" loading="lazy" src="img-05.png" width="975" height="732"/>
 <br/>
 <br/>
 <p><br/>
@@ -163,9 +168,7 @@ print(result)</code></pre>
 لقد ذكرنا أن هذه الخلايا تشبه الخلايا العصبية في الدماغ البشري في كل شيء. الآن، دعونا نرى كيفية عملها بشكل عملي. لنأخذ أبسط مثال لدينا هنا وهو "تصنيف صورة".<br/>
 </p>
 <br/>
-
-
-<img alt="1737265402796.png" loading="lazy" src="img-06.png"/>
+<img alt="1737265402796.png" loading="lazy" src="img-06.png" width="975" height="410"/>
 <br/>
 <p><br/>
 <br/>
@@ -173,7 +176,7 @@ print(result)</code></pre>
 <br/>
 كل بكسل في الصورة سيحتوي على قيمة تمثل اللون المميز لذلك البكسل. على سبيل المثال، إذا كانت الصورة تظهر قطة، فقد تحتوي على ألوان مثل الأسود، الرمادي، الوردي، الأبيض، والأخضر. المدخل الأول في هذه الحالة سيكون اللون الأبيض (أول جزء من الصورة) والذي سيحمل القيمة 1، يليه مباشرة اللون الأسود الذي سيحمل القيمة 0. كل لون في الصورة سيكون مميزًا حسب شدته الضوئية، ومن ثم يتم تعيين رقم يميز كل لون.<br/>
 <br/>
-إذن، لدينا 64 رقمًا كمدخلات للخلية، ولكل مدخل 64 اتصالًا (connections) يقابله 64 <b>وزنًا (weights)</b>. ولكن يبقى لدينا <b>انحياز واحد (bias)</b> لأن لدينا خلية واحدة فقط، كما ذكرنا.<br/><br/>MINST<br/>
+إذن، لدينا 64 رقمًا كمدخلات للخلية، ولكل مدخل 64 اتصالًا (connections) يقابله 64 <b>وزنًا (weights)</b>. ولكن يبقى لدينا <b>انحياز واحد (bias)</b> لأن لدينا خلية واحدة فقط، كما ذكرنا.<br/><br/><span id="mnist">MINST</span><br/>
 <br/>
 بعد أن فهمنا آلية عمل الشبكات العصبية، دعونا نأخذ مثالًا عمليًا، وهو <b>تخمين الأرقام المكتوبة يدويًا</b>. سنقوم ببناء <b>شبكة عصبية أمامية (Feedforward Neural Network)</b> مكونة من خلية واحدة فقط في البداية، ثم بعد ذلك سنقوم بزيادة عدد الخلايا ونرى الفرق والتحسن الذي سيطرأ على الأداء.<br/>
 <br/>
@@ -185,7 +188,6 @@ pip install torch torchvision torchaudio --index-url [URL]https://download.pytor
 </code><br/><br/><pre dir="ltr"><code>import torch
 print(torch.__version__)
 print("CUDA available:", torch.cuda.is_available())</code></pre>
-
 <br/>
 <p><br/>
 <p><br/>
@@ -193,24 +195,18 @@ print("CUDA available:", torch.cuda.is_available())</code></pre>
 <br/>
 </p>
 <br/>
-
-
-<img alt="1737265613611.png" loading="lazy" src="img-07.png"/>
+<img alt="1737265613611.png" loading="lazy" src="img-07.png" width="975" height="399"/>
 <br/>
 <p><br/>
 لنبدأ بتجهيز المكتبات اللازمة ثم تحميلها. أولًا، سنحتاج إلى تثبيت مكتبة <b>PyTorch</b> بالإضافة إلى <b>torchvision</b>، التي تحتوي على مجموعة بيانات MNIST.<br/>
 <br/>
 </p>
-<br/><br/><b>1. Import Required Libraries</b>​<br/>
-
-
-
+<br/><br/><b id="1-import-required-libraries">1. Import Required Libraries</b>​<br/>
 <pre dir="ltr"><code>import torch
 import torch.nn as nn
 import torch.optim as optim
 from torchvision import datasets, transforms</code></pre>
-
-<br/><br/><b>2. Define the Data Loading</b>​<br/><br/><pre dir="ltr"><code># Transform to flatten images and normalize them
+<br/><br/><b id="2-define-the-data-loading">2. Define the Data Loading</b>​<br/><br/><pre dir="ltr"><code># Transform to flatten images and normalize them
 
 transform = transforms.Compose([transforms.ToTensor(), transforms.Normalize((0.5,), (0.5,))])
 
@@ -227,23 +223,21 @@ test_dataset = datasets.MNIST(root='./data', train=False, transform=transform, d
 train_loader = torch.utils.data.DataLoader(train_dataset, batch_size=64, shuffle=True)
 
 test_loader = torch.utils.data.DataLoader(test_dataset, batch_size=1000, shuffle=False)</code></pre>
-
 <br/>
 <p><br/>
 هنا سيقوم هذا الجزء من الكود بتحميل الـ Dataset  تلقائيا على حاسوبك إذا لم تكن موجودة من قبل.<br/><br/></p>
-<br/><br/><b>3. Define the Single Perceptron Model</b>​<br/>
+<br/><br/><b id="3-define-the-single-perceptron-model">3. Define the Single Perceptron Model</b>​<br/>
 A single-layer perceptron is essentially a linear layer:<br/><br/><pre dir="ltr"><code>class SingleLayerPerceptron(nn.Module):
     def __init__(self, input_size, num_classes):
         super(SingleLayerPerceptron, self).__init__()
         self.linear = nn.Linear(input_size, num_classes)
     def forward(self, x):
         return self.linear(x)</code></pre>
-
 <p><br/>
 <p>حجم الصور في مجموعة بيانات <b>MNIST</b> هو 28 بكسل × 28 بكسل. أما المخرجات فهي عبارة عن 10 احتمالات تمثل الأرقام من 0 إلى 9. كل صورة في هذه المجموعة يتم تصنيفها إلى واحدة من هذه الأرقام.</p>
 <br/>
 </p>
-<br/><br/><b>4. Initialize the Model, Loss Function, and Optimizer</b>​<br/><br/><pre dir="ltr"><code># Model parameters
+<br/><br/><b id="4-initialize-the-model-loss-function-and-optimizer">4. Initialize the Model, Loss Function, and Optimizer</b>​<br/><br/><pre dir="ltr"><code># Model parameters
 
 input_size = 28 * 28  # Each MNIST image is 28x28 pixels
 
@@ -258,15 +252,11 @@ model = SingleLayerPerceptron(input_size, num_classes)
 criterion = nn.CrossEntropyLoss()
 
 optimizer = optim.SGD(model.parameters(), lr=0.01)</code></pre>
-
 <p><br/>
 حجم الصور في مجموعة بيانات <b>MNIST</b> هو 28 بكسل × 28 بكسل. أما المخرجات فهي عبارة عن 10 احتمالات تمثل الأرقام من 0 إلى 9. كل صورة في هذه المجموعة يتم تصنيفها إلى واحدة من هذه الأرقام.<br/>
 </p>
-<br/><br/><b>5. Training Loop</b>​<br/>
+<br/><br/><b id="5-training-loop">5. Training Loop</b>​<br/>
 <br/>
-
-
-
 <pre dir="ltr"><code># Training the mode l
 num_epochs = 100
 for epoch in range(num_epochs):
@@ -289,7 +279,6 @@ for epoch in range(num_epochs):
         total_loss += loss.item()
 
     print(f"Epoch [{epoch + 1}/{num_epochs}], Loss: {total_loss / len(train_loader):.4f}")</code></pre>
-
 <br/>
 <p><br/>
 وأخيرًا، نصل إلى مرحلة <b>التدريب</b>، التي تنقسم إلى جزئين. الجزء الأول هو عندما نقوم بتدريب النموذج وجعله يرى البيانات لأول مرة. لدينا أيضًا عدد الـ <b>epochs</b>، وهو عدد المرات التي نقوم فيها بتدريب النموذج، أو بمعنى آخر، عدد المرات التي نصحح فيها أخطاء النموذج خلال التدريب. كلما زاد هذا العدد، زادت دقة النموذج، ولكن إذا زاد العدد بشكل كبير، قد يؤدي ذلك إلى <b>التعلم الزائد</b>، حيث سيقوم النموذج بحفظ الصور بدلاً من فهم الأنماط (أي "حافظ مش فاهم").<br/>
@@ -298,10 +287,7 @@ for epoch in range(num_epochs):
 <br/>
 تذكر أنه في حالتنا، لدينا خلية واحدة فقط، لذلك سيكون تأثير عملية الـ <b>Backpropagation</b> صغيرًا نسبيًا ولكن ملاحظًا.<br/>
 </p>
-<br/><br/><b>6. Evaluation</b>​<br/>
-
-
-
+<br/><br/><b id="6-evaluation">6. Evaluation</b>​<br/>
 <pre dir="ltr"><code># Evaluate the model
 model.eval()
 correct = 0
@@ -321,7 +307,6 @@ with torch.no_grad():
 
 accuracy = 100 * correct / total
 print(f"Test Accuracy: {accuracy:.2f}%")</code></pre>
-
 <p><br/>
 <b>بعد ذلك، يأتي تقييم النموذج من حيث الدقة، وعدد مرات التخمين الصحيح و التخمين الخطأ. نقوم بحساب نسبة الدقة عن طريق مقارنة المخرجات التي تنبأ بها النموذج مع النتائج الفعلية. على سبيل المثال، إذا كانت الصورة التي دخلت للنموذج هي رقم 3، وكان النموذج قد توقع الرقم 3 أيضًا، فهذا يعتبر تخمينًا صحيحًا.<br/>
 <br/>
@@ -330,16 +315,14 @@ print(f"Test Accuracy: {accuracy:.2f}%")</code></pre>
 <br/>
 <br/>
 <b>
-
-<img alt="1737266158981.png" loading="lazy" src="img-08.png"/>
+<img alt="1737266158981.png" loading="lazy" src="img-08.png" width="558" height="216"/>
 </b><br/><br/><p><br/>
 <p><b>نلاحظ هنا أنه عند تدريب النموذج ثلاث مرات، ومع كل مرة كانت نسبة الخطأ تقل تدريجيًا حتى وصلنا إلى دقة تصل إلى 90.94%. الآن، سأعيد نفس التجربة ولكن مع عدد مرات تدريب أكبر لأرى كيف تؤثر هذه الزيادة في عدد الـ epochs على دقة النموذج.</b></p>
 <br/>
 </p>
 <br/>
 <b>
-
-<img alt="1737266189624.png" loading="lazy" src="img-09.png"/>
+<img alt="1737266189624.png" loading="lazy" src="img-09.png" width="759" height="683"/>
 </b><br/>
 <br/>
 <p><br/>
@@ -349,21 +332,16 @@ print(f"Test Accuracy: {accuracy:.2f}%")</code></pre>
 </p>
 <br/>
 <b><b><b><b>
-
-<img alt="1737266249129.png" loading="lazy" src="img-10.png"/>
+<img alt="1737266249129.png" loading="lazy" src="img-10.png" width="438" height="274"/>
 </b></b></b></b><br/>
 <p><br/>
 <p><b>لكن إذا قمنا بزيادة عدد الخلايا بإضافة المزيد من الطبقات (layers)، يمكننا الوصول إلى دقة تقارب 99.67% أو أكثر. زيادة عدد الخلايا والطبقات يتيح للنموذج تعلم الأنماط بشكل أكثر تعقيدًا ويزيد من قدرته على التعميم والتعرف على التفاصيل الدقيقة في البيانات، مما يؤدي إلى تحسن كبير في الدقة.<br/><br/>وأخيرًا، بعد إتمام عملية التدريب، نقوم بحفظ النموذج لاستخدامه لاحقًا. سأقوم بإرفاق النموذج الخاص بي بحيث يمكنك تجربته.</b></p>
 <br/><br/></p>
-<br/><br/><b><b><b>Save the Model</b></b></b><br/>
+<br/><br/><b id="save-the-model"><b><b>Save the Model</b></b></b><br/>
 <br/>
-
-
-
 <pre dir="ltr"><code># Save the model
 torch.save(model.state_dict(), 'mnist_single_perceptron.pth')
 print("Model saved as 'mnist_single_perceptron.pth'.")</code></pre>
-
 <br/><br/><p><br/>
 <br/>
 <p><b>وأخيرًا، بعد إتمام عملية التدريب، نقوم بحفظ النموذج لاستخدامه لاحقًا. سأقوم بإرفاق النموذج الخاص بي بحيث يمكنك تجربته وهذه صورة منه.</b><br/>
@@ -371,18 +349,15 @@ print("Model saved as 'mnist_single_perceptron.pth'.")</code></pre>
 </p>
 <br/>
 <b>
-
-<img alt="1737266427686.png" loading="lazy" src="img-11.png"/>
+<img alt="1737266427686.png" loading="lazy" src="img-11.png" width="623" height="531"/>
 </b><br/>
 <p><br/>
 <br/>
 ونراكم في الدرس القادم :)<br/><br/></p>
 <br/><br/></p>
 </main>
-
 <footer lang="en">
-  <a href="../../">HOME</a> • <a href="../../#articles">ARTICLES</a> • <a href="https://nakerah.net/community/resources/02-machine-learning-neural-networks-predicting-digits.272/">ORIGINAL ON NAKERAH</a>
+<a href="../../">HOME</a> • <a href="../../#articles">ARTICLES</a> • <a href="https://nakerah.net/community/resources/02-machine-learning-neural-networks-predicting-digits.272/">ORIGINAL ON NAKERAH</a>
 </footer>
-
 </body>
 </html>

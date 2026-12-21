@@ -1,31 +1,42 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Introduction to AI · Ahmed Attia</title>
-<link rel="stylesheet" href="../../style.css">
+<link href="../../style.css" rel="stylesheet"/>
 </head>
 <body>
-
 <header>
-  <h1>Introduction to AI</h1>
-  <p>by Ahmed Attia (MrLimbo) · January 2025 · English translation of the <a href="./">Arabic original</a></p>
+<h1>Introduction to AI</h1>
+<p>by Ahmed Attia (MrLimbo) · January 2025 · English translation of the <a href="./">Arabic original</a></p>
 </header>
-
+<nav aria-label="Contents" class="toc">
+<ul>
+<li><a href="#solving-the-mystery-what-is-ai">Solving the mystery: what is AI?</a>
+</li>
+<li><a href="#machine-learning">Machine learning</a>
+</li>
+<li><a href="#artificial-neural-networks">Artificial neural networks</a>
+</li>
+<li><a href="#deep-learning">Deep learning</a>
+</li>
+</ul>
+</nav>
 <main class="article">
 <p>Right now, most people literally don't understand AI. The overblown promises and estimates around it, plus the misinformation that surrounds it, make it easy to misunderstand what it can really do and where its limits are. That has already started to produce negative results instead of the expected benefits.</p>
 <p>But this isn't the first time we've seen this happen in tech! Here are two well-known examples:</p>
 <p><b>The dot-com boom (.com)</b><br/>
 During the dot-com era there was huge excitement about the internet's power to transform industries. Companies with vague or unrealistic business plans got massive investment just for having ".com" in their name. Many people and organizations didn't really understand how the internet worked or what its practical limits were, which led to inflated expectations and, later, a market crash.</p>
-<img alt="Screenshot" loading="lazy" src="img-01.png"/>
+<img alt="Screenshot" loading="lazy" src="img-01.png" width="848" height="473"/>
 <p><b>The early days of electricity</b><br/>
 When electricity first appeared, people saw it as something almost magical. There were huge predictions about its uses. Some came true, like lighting and power grids, and some were completely unrealistic, like electric clothing or self-sustaining devices that power themselves.</p>
-<img alt="Illustration" loading="lazy" src="img-02.jpg"/>
+<img alt="Illustration" loading="lazy" src="img-02.jpg" width="2048" height="2048"/>
 <p>In the same way, AI today is seen as a mysterious force that can "solve everything", with people overestimating what it can do or assuming it's far smarter than humans.</p>
 <p>Countries and companies see AI as a tool for dominance and innovation, but much of the public fascination is about science-fiction ideas, rather than the basic technical details it was built on in the first place, like machine learning or neural networks.</p>
 <p>We also can't ignore the fear and the optimism everyone has about jobs, the end of humanity, and so on. So let's take a step back and make things clear.</p>
-<h2>Solving the mystery: what is AI?</h2>
+<h2 id="solving-the-mystery-what-is-ai">Solving the mystery: what is AI?</h2>
 <p>God created humans with a mind and the ability to think, which let them build tools that help them in life.</p>
 <p>So humans built machines and robots to make physical work easier. For example: building cars in factories.</p>
 <p>And they used computers and programming for problems that take a lot of time and are usually boring, but are easy to solve with code. For example, writing the numbers from 1 to 1,000 takes time by hand, but in code it's just:</p>
@@ -44,8 +55,8 @@ This is a long-term goal of the field: systems that can learn and adapt to any c
 <li><b>Neural networks</b></li>
 <li><b>Deep learning</b></li>
 </ul>
-<img alt="Screenshot" loading="lazy" src="img-03.png"/>
-<h2>Machine learning</h2>
+<img alt="Screenshot" loading="lazy" src="img-03.png" width="842" height="479"/>
+<h2 id="machine-learning">Machine learning</h2>
 <p>A branch of AI that uses algorithms that let systems learn and improve from the data they're given, without being explicitly programmed.</p>
 <p><b>Example: a spam detection system</b></p>
 <p><b>Collecting data:</b><br/>
@@ -71,7 +82,7 @@ Once trained, the model is used in the system to detect spam in real time. When 
 <p><b>Adapting to new tricks:</b> just like attacks get more advanced, the model can learn to handle spam that uses new techniques, such as playing with the writing style or hiding content.</p>
 <p><b>Summary of this example:</b><br/>
 Here, machine learning lets the system decide whether a message is spam or normal mail based on patterns and features it learned from past data. Over time, the model gets more accurate thanks to the constant updates that new data brings.</p>
-<h2>Artificial neural networks</h2>
+<h2 id="artificial-neural-networks">Artificial neural networks</h2>
 <p>They're designed to imitate the way the human brain processes information. They're used in things like speech and image recognition.</p>
 <p><b>Example: image recognition with an artificial neural network</b></p>
 <p>Let's take a practical example: <b>recognizing handwritten digits with an artificial neural network</b>.</p>
@@ -81,7 +92,7 @@ The system needs a set of images of handwritten digits. One of the best-known da
 The images are turned into a form the network can understand, usually numbers (for example, turning each image into a matrix of numbers that represent the brightness of each pixel). Then the data is split in two: training and testing. The training data is used to train the network, and the test data is used to measure the model's accuracy.</p>
 <p><b>Third, building the network's structure:</b><br/>
 The network is made of several layers, which we'll explain in detail in lesson three:</p>
-<img alt="Screenshot" loading="lazy" src="img-04.png"/>
+<img alt="Screenshot" loading="lazy" src="img-04.png" width="841" height="474"/>
 <p><b>Fourth, training:</b><br/>
 The network is trained with the <b>backpropagation</b> algorithm, a learning algorithm used to adjust the weights between neurons.</p>
 <p><b>How does training work?</b></p>
@@ -102,7 +113,7 @@ Once the model is trained and improved, it can recognize new handwritten digits.
 Over time, the model can be improved with new data: digits handwritten by different people or in different conditions. That makes the network more accurate at recognizing many styles of handwriting.</p>
 <p><b>Summary:</b><br/>
 In this example, an artificial neural network is used to recognize handwritten digits. The network learns to tell digits apart by analyzing images and training on data with many examples. Bit by bit, it gets better at predicting the right digit thanks to deep learning from the data.</p>
-<h2>Deep learning</h2>
+<h2 id="deep-learning">Deep learning</h2>
 <p>This is where most of the apps and tools we use today live, and it's also the reason for the hype we talked about. In the coming lessons we'll learn to build these applications from scratch, up to applications we can use in information security.</p>
 <p>Here are a few examples:</p>
 <ul>
@@ -116,10 +127,8 @@ In this example, an artificial neural network is used to recognize handwritten d
 </ul>
 <p>We'll learn to build our own applications, including ones related to information security, such as a model that analyzes files and recognizes whether they're malicious or not.</p>
 </main>
-
 <footer>
-  <a href="../../">HOME</a> • <a href="../../#articles">ARTICLES</a> • <a href="https://nakerah.net/community/resources/00-introduction-to-ai-%D9%85%D9%82%D8%AF%D9%85%D8%A9-%D8%B9%D9%86-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A.268/">ORIGINAL ON NAKERAH</a>
+<a href="../../">HOME</a> • <a href="../../#articles">ARTICLES</a> • <a href="https://nakerah.net/community/resources/00-introduction-to-ai-%D9%85%D9%82%D8%AF%D9%85%D8%A9-%D8%B9%D9%86-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A.268/">ORIGINAL ON NAKERAH</a>
 </footer>
-
 </body>
 </html>

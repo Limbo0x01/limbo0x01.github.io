@@ -1,27 +1,34 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>OWASP Top 10: introduction · Ahmed Attia</title>
-<link rel="stylesheet" href="../../style.css">
+<link href="../../style.css" rel="stylesheet"/>
 </head>
 <body>
-
 <header>
-  <h1>OWASP Top 10: introduction</h1>
-  <p>by Ahmed Attia (MrLimbo) · August 2019 · English translation of the <a href="./">Arabic original</a></p>
+<h1>OWASP Top 10: introduction</h1>
+<p>by Ahmed Attia (MrLimbo) · August 2019 · English translation of the <a href="./">Arabic original</a></p>
 </header>
-
+<nav aria-label="Contents" class="toc">
+<ul>
+<li><a href="#injection">Injection</a>
+</li>
+<li><a href="#html-injection">HTML Injection</a>
+</li>
+</ul>
+</nav>
 <main class="article">
-<h2>Injection</h2>
+<h2 id="injection">Injection</h2>
 <p>In this series we'll go through the fundamentals of the OWASP Top 10 in detail, plus some more advanced points.</p>
 <p>First of all, what is OWASP?</p>
 <p>The Open Web Application Security Project (<a href="https://www.owasp.org/index.php/Main_Page">OWASP</a>) is the leading organization studying the security risks of web applications.</p>
 <p>A common misconception is that the OWASP Top 10 is a list of the most famous security vulnerabilities. It isn't: it's a list of security <i>risks</i>. OWASP gathers statistics on the most common risks facing web applications and ranks them by a set of criteria.</p>
 <p>Here's a quick look at the criteria OWASP uses to identify and rank these risks.</p>
-<img alt="Screenshot" loading="lazy" src="img-01.png"/>
-<img alt="Screenshot" loading="lazy" src="img-02.png"/>
+<img alt="Screenshot" loading="lazy" src="img-01.png" width="565" height="205"/>
+<img alt="Screenshot" loading="lazy" src="img-02.png" width="595" height="120"/>
 <p><b>Exploitability:</b> this class of vulnerability is very easy to exploit. Usually it's just a matter of putting some commands or code into a text box, or any other input, so that the interpreter reads and runs it, whether you're dealing with a database, a web page, and so on.</p>
 <p><b>Prevalence:</b> these vulnerabilities are fairly common. They show up, for example, in SQL, LDAP, XPath and NoSQL queries, OS commands, XML parsers, SMTP headers, expression languages and ORM queries.</p>
 <p><b>Detectability:</b> they're easy to find, by reviewing the code, with vulnerability scanners, or even with fuzzers.</p>
@@ -30,17 +37,17 @@
 <p>When you hear "injection", SQL injection probably comes to mind, since it's the most common type and you've likely heard of it. But injection actually covers many kinds of attack.</p>
 <p>In short: in an injection attack, an attacker gives an application malicious input. An interpreter then processes that input as part of a command or query, and that command runs on the system.</p>
 <p>Injection is also one of the oldest and most dangerous attacks on web applications. It can lead to data theft, data loss, broken data integrity, denial of service or a full system compromise. The root cause is not validating user input.</p>
-<img alt="Screenshot" loading="lazy" src="img-03.png"/>
-<img alt="Screenshot" loading="lazy" src="img-04.png"/>
-<img alt="Screenshot" loading="lazy" src="img-05.png"/>
-<img alt="Screenshot" loading="lazy" src="img-06.png"/>
+<img alt="Screenshot" loading="lazy" src="img-03.png" width="1021" height="707"/>
+<img alt="Screenshot" loading="lazy" src="img-04.png" width="1020" height="726"/>
+<img alt="Screenshot" loading="lazy" src="img-05.png" width="1020" height="556"/>
+<img alt="Screenshot" loading="lazy" src="img-06.png" width="1021" height="509"/>
 <hr/>
-<h2>HTML Injection</h2>
+<h2 id="html-injection">HTML Injection</h2>
 <p>Let's start with the first type: HTML injection.</p>
 <p>It's a client-side issue: the effect happens only on the client, in the browser, not on the server.</p>
 <p>Simply put, it relies on being able to run HTML in the page: the page's PHP code has a variable that shows my input back on the page.</p>
 <p>Let's look at a very simple example.</p>
-<img alt="Screenshot" loading="lazy" src="img-07.png"/>
+<img alt="Screenshot" loading="lazy" src="img-07.png" width="1440" height="900"/>
 <p>I just created a file called HTML.php, put it in the Apache server's directory and opened it in the browser.</p>
 <pre dir="ltr"><code>&lt;html&gt;
 
@@ -56,39 +63,37 @@
 
 &lt;/html&gt;</code></pre>
 <p>This simple code takes the value of the <code>username</code> variable and prints it back on the screen.</p>
-<img alt="Screenshot" loading="lazy" src="img-08.png"/>
+<img alt="Screenshot" loading="lazy" src="img-08.png" width="1375" height="324"/>
 <p>I gave the variable a value, and it was printed on the screen, as you can see.</p>
-<img alt="Screenshot" loading="lazy" src="img-09.png"/>
+<img alt="Screenshot" loading="lazy" src="img-09.png" width="1373" height="275"/>
 <p>The word was printed. Hmm, OK, let's try again, this time with a simple line of HTML.</p>
 <pre dir="ltr"><code>&lt;h1&gt; Nakerah.! &lt;/h1&gt;</code></pre>
-<img alt="Screenshot" loading="lazy" src="img-10.png"/>
+<img alt="Screenshot" loading="lazy" src="img-10.png" width="1278" height="337"/>
 <p>The change really was applied to the page. Let's look at the page source in the browser. There it is!</p>
-<img alt="Screenshot" loading="lazy" src="img-11.png"/>
+<img alt="Screenshot" loading="lazy" src="img-11.png" width="1312" height="530"/>
 <p>OK, so where's the problem? I don't see anything dangerous here... Well, what about this?</p>
-<img alt="Screenshot" loading="lazy" src="img-12.png"/>
+<img alt="Screenshot" loading="lazy" src="img-12.png" width="1307" height="191"/>
 <p>I wrote a few very simple lines of HTML asking the user to go to this page to sign up. But wait: the real site never had a sign-up page. Look at the link at the top: I injected the HTML into the vulnerable variable in that link.</p>
 <p>That's the problem. This can be used for <b>phishing</b> and tricking users, or to do almost anything on the site. You could build a whole site of your own inside the real one with HTML injection: find the vulnerability, make the right changes, then send the link to the victim.</p>
 <p>Here's the code from before:</p>
-<img alt="Screenshot" loading="lazy" src="img-13.png"/>
+<img alt="Screenshot" loading="lazy" src="img-13.png" width="1232" height="327"/>
 <p>You can even comment out the page's original code completely, then write your own from scratch.</p>
 <p>Let's take a live example and try it. Visit this site run by Acunetix, one of the best-known scanners:<br/>
 <a href="http://testphp.vulnweb.com/listproducts.php?cat=1">http://testphp.vulnweb.com/listproducts.php?cat=1</a></p>
 <p>At first we get a normal page showing some pictures.</p>
-<img alt="Screenshot" loading="lazy" src="img-14.png"/>
+<img alt="Screenshot" loading="lazy" src="img-14.png" width="1259" height="635"/>
 <p>Let's see where we can change the page and what the parameters do. Let's change the page number, 1:</p>
 <pre dir="ltr"><code>http://testphp.vulnweb.com/listproducts.php?cat=1
 
 http://testphp.vulnweb.com/listproducts.php?cat=nakerah</code></pre>
-<img alt="Screenshot" loading="lazy" src="img-15.png"/>
+<img alt="Screenshot" loading="lazy" src="img-15.png" width="1281" height="428"/>
 <p>The word was printed as is. Let's try again with some HTML:</p>
 <pre dir="ltr"><code>http://testphp.vulnweb.com/listproducts.php?cat=&lt;h1&gt;nakerah&lt;/h1&gt;</code></pre>
-<img alt="Screenshot" loading="lazy" src="img-16.png"/>
+<img alt="Screenshot" loading="lazy" src="img-16.png" width="1326" height="420"/>
 <p>It worked. In a case like this, test every situation, for example a filter that tries to block characters like <code>&lt;&gt;'/'()</code> and other special characters. Try again and again with the page source open, so you see with your own eyes what changed, what got decoded, and how to get past the filter. It's very similar to XSS, which we'll cover later.</p>
 </main>
-
 <footer>
-  <a href="../../">HOME</a> • <a href="../../#articles">ARTICLES</a> • <a href="https://nakerah.net/community/resources/00-owasp_top10-introduction.265/">ORIGINAL ON NAKERAH</a>
+<a href="../../">HOME</a> • <a href="../../#articles">ARTICLES</a> • <a href="https://nakerah.net/community/resources/00-owasp_top10-introduction.265/">ORIGINAL ON NAKERAH</a>
 </footer>
-
 </body>
 </html>

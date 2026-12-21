@@ -1,21 +1,28 @@
 <!DOCTYPE html>
+
 <html lang="ar">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>OWASP Top 10: introduction · Ahmed Attia</title>
-<link rel="stylesheet" href="../../style.css">
+<link href="../../style.css" rel="stylesheet"/>
 </head>
 <body>
-
 <header lang="en">
-  <h1>OWASP Top 10: introduction</h1>
-  <p>by Ahmed Attia (MrLimbo) · August 2019 · <a href="en.html">English</a></p>
+<h1>OWASP Top 10: introduction</h1>
+<p>by Ahmed Attia (MrLimbo) · August 2019 · <a href="en.html">English</a></p>
 </header>
-
+<nav aria-label="Contents" class="toc" dir="rtl" lang="ar">
+<ul>
+<li><a href="#injection">Injection</a>
+</li>
+<li><a href="#html-injection">HTML Injection</a>
+</li>
+</ul>
+</nav>
 <main class="article" dir="rtl">
-=====================================================<br/>
-Injection<br/>
+=====================================================<br/><span id="injection">
+Injection</span><br/>
 =====================================================<br/>
 <br/>​<p>في هذه السلسلة سوف نقوم بشرح تفصيلي للأساسيات و ايضا بعض النقاط من المستويات المتقدمة للـ OWASP Top 10 .<br/>
 <br/>
@@ -28,13 +35,9 @@ Open Web Application Security Project (<a href="https://www.owasp.org/index.php/
 <br/>
 <p><br/>
 <br/>
-
-
-<img alt="s9ao_GLz9aMeao9MHr90uSQ.png" loading="lazy" src="img-01.png"/>
+<img alt="s9ao_GLz9aMeao9MHr90uSQ.png" loading="lazy" src="img-01.png" width="565" height="205"/>
 <br/>
-
-
-<img alt="sBCnvanmTmNPWnbMNdOfUPg.png" loading="lazy" src="img-02.png"/>
+<img alt="sBCnvanmTmNPWnbMNdOfUPg.png" loading="lazy" src="img-02.png" width="595" height="120"/>
 <br/>
 <p>بالنسبة لدرجة الصعوبة في استغلال هذا النوع من الثغرات : <br/>
  استغلال هذه الثغرات سهل جدا ، يكون في الغالب عبارة عن وضع بعض الأوامر النصية او الاكواد داخل TextBox مثلا أو أي مكان ادخال ليقوم بقراتها وترجمتها المفسر او الـ  interpreter لنظام التشغيل سواء كنت تتعامل مع قاعدة بيانات أو مع صفحة ويب الخ  ..<br/>
@@ -62,37 +65,24 @@ SQL, LDAP, XPath, NoSQL queries, OS commands, XML parsers, SMTP headers,expressi
 يعد أيضا الحقن من أقدم وأخطر الهجمات التي تستهدف web applications .حيث يمكن أن تؤدي عمليات الحقن إلى سرقة البيانات ، أو فقدان البيانات ، او حتي سلامة البيانات ، وحجب الخدمة ، أو اختراق النظام بالكامل. و السبب الرئيسي لهذه الثغرات او الحقن هو عدم التحقق من صحة مدخلات المستخدم او الـ user input .<br/>
 </p>
 <br/>
-
-
-<img alt="Screen Shot 2019-08-06 at 12.20.48 PM.png" loading="lazy" src="img-03.png"/>
- 
-
-<img alt="Screen Shot 2019-08-06 at 12.21.09 PM.png" loading="lazy" src="img-04.png"/>
- 
-
-<img alt="Screen Shot 2019-08-06 at 12.22.17 PM.png" loading="lazy" src="img-05.png"/>
- 
-
-<img alt="Screen Shot 2019-08-06 at 12.22.35 PM.png" loading="lazy" src="img-06.png"/>
+<img alt="Screen Shot 2019-08-06 at 12.20.48 PM.png" loading="lazy" src="img-03.png" width="1021" height="707"/>
+<img alt="Screen Shot 2019-08-06 at 12.21.09 PM.png" loading="lazy" src="img-04.png" width="1020" height="726"/>
+<img alt="Screen Shot 2019-08-06 at 12.22.17 PM.png" loading="lazy" src="img-05.png" width="1020" height="556"/>
+<img alt="Screen Shot 2019-08-06 at 12.22.35 PM.png" loading="lazy" src="img-06.png" width="1021" height="509"/>
 <br/>
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------​</p>
 <br/>
-<br/>
-HTML Injection​<p>هيا لنبدأ في توضيح النوع الأول لدينا هنا وهو HTML Injection .<br/>
+<br/><span id="html-injection">
+HTML Injection​</span><p>هيا لنبدأ في توضيح النوع الأول لدينا هنا وهو HTML Injection .<br/>
 وهو من نوع الـ Client أي أن التطبيق او التأثير يكون في جانب العميل فقط في المتصفح ، وليس على السيرفر .<br/>
 وببساطة كما قلنا انه يعتمد على  ; القدرة على تنفيذ  أسطر الـ HTML في الصفحة حيث انه يكون عندي متغير Variable في كود الـ PHP للصفحة يسمح لي اني اعرض الـ input الخاص بي في الصفحة او المتصفح .<br/>
 تعالوا لنرى تطبيق بسيط جدا على هذا .<br/>
 <br/>
-
-
-<img alt="image10.png" loading="lazy" src="img-07.png"/>
+<img alt="image10.png" loading="lazy" src="img-07.png" width="1440" height="900"/>
 <br/>
 <br/>
 فقط قمت بإنشاء ملف HTML.php ووضعة في مسار ال Apache server وقمت بتشغيله عبر المتصفح .</p>
 <br/>
-
-
-
 <pre dir="ltr"><code>&lt;html&gt;
 
 
@@ -106,41 +96,30 @@ HTML Injection​<p>هيا لنبدأ في توضيح النوع الأول لد
 &lt;/body&gt;
 
 &lt;/html&gt;</code></pre>
-
-<p>هذا الكود البسيط فقط يقوم بأخذ قيمة داخل المتغير username ويعرضها مرة اخرى على الشاشة فقط .<br/><br/><img alt="Screen Shot 2019-08-06 at 12.46.39 PM.png" loading="lazy" src="img-08.png"/>
+<p>هذا الكود البسيط فقط يقوم بأخذ قيمة داخل المتغير username ويعرضها مرة اخرى على الشاشة فقط .<br/><br/><img alt="Screen Shot 2019-08-06 at 12.46.39 PM.png" loading="lazy" src="img-08.png" width="1375" height="324"/>
 <br/>
 <br/>
-قمت بإدخال قيمة للمتغير وتمت طباعتها علي الشاشة كما بالصورة .<br/><br/><img alt="Screen Shot 2019-08-06 at 12.47.41 PM.png" loading="lazy" src="img-09.png"/>
+قمت بإدخال قيمة للمتغير وتمت طباعتها علي الشاشة كما بالصورة .<br/><br/><img alt="Screen Shot 2019-08-06 at 12.47.41 PM.png" loading="lazy" src="img-09.png" width="1373" height="275"/>
 <br/>
 <br/>
 تم طباعة الكلمة علي الشاشة .. همممم حسنا دعونا نجرب مره اخري لكن مع  سطر HTML بسيط .</p>
 <br/>
-
-
-
 <pre dir="ltr"><code>&lt;h1&gt; Nakerah.! &lt;/h1&gt;</code></pre>
-
 <p><br/>
-
-
-<img alt="Screen Shot 2019-08-06 at 12.52.14 PM.png" loading="lazy" src="img-10.png"/>
+<img alt="Screen Shot 2019-08-06 at 12.52.14 PM.png" loading="lazy" src="img-10.png" width="1278" height="337"/>
 <br/>
 <br/>
 التغيير بالفعل تم تطبيقه علي الصفحة ..<br/>
 لنري معا كود الصفحه في المتصفح . ها هو!</p>
 <br/>
 <br/>
-
-
-<img alt="Screen Shot 2019-08-06 at 12.54.31 PM.png" loading="lazy" src="img-11.png"/>
+<img alt="Screen Shot 2019-08-06 at 12.54.31 PM.png" loading="lazy" src="img-11.png" width="1312" height="530"/>
 <br/>
 <br/>
 <p>حسنا وأين تكمل المشكلة ؟ لا اري خطورة في هذا .. حسنا<br/>
 ما رأيك في هذا .<br/>
 <br/>
-
-
-<img alt="Screen Shot 2019-08-06 at 12.55.20 PM.png" loading="lazy" src="img-12.png"/>
+<img alt="Screen Shot 2019-08-06 at 12.55.20 PM.png" loading="lazy" src="img-12.png" width="1307" height="191"/>
 <br/>
 <br/>
 قمت بعمل عدة اسطر بسيطة جدا من HTML  يطلب من المستخدم الدخول علي هذه الصفحة للتسجيل ..<br/>
@@ -150,10 +129,8 @@ HTML Injection​<p>هيا لنبدأ في توضيح النوع الأول لد
 او عمل أي شيء تقريبا في الموقع يمكنك بناء الموقع الخاص بك كاملا عن طريق HTML Injection داخل الموقع الرئيسي وفقط يتم ذألك من خلال إيجاد الثغرة ... عمل التعديل المناسب .. ثم أرسلها الي الضحية .<br/>
 ها هو الكود السابق<br/>
 <br/>
-
-
-<img alt="Screen Shot 2019-08-06 at 1.11.16 PM.png" loading="lazy" src="img-13.png"/>
- <br/>
+<img alt="Screen Shot 2019-08-06 at 1.11.16 PM.png" loading="lazy" src="img-13.png" width="1232" height="327"/>
+<br/>
 <br/>
 يمكنك حتي عمل Comment  اي مسح الكود الاصلي للصفحة كاملا ثم وضع الكود الخاص بك من الصفر .<br/>
 دعونا نأخذ مثال حي ونقوم بالتطبيق علية ..<br/>
@@ -161,41 +138,27 @@ HTML Injection​<p>هيا لنبدأ في توضيح النوع الأول لد
 <a href="http://testphp.vulnweb.com/listproducts.php?cat=1">http://testphp.vulnweb.com/listproducts.php?cat=1</a><br/>
 تظهر لنا في البداية صفحة عادية تعرض بعض الصور .<br/>
 <br/>
-
-
-<img alt="Screen Shot 2019-08-06 at 1.17.46 PM.png" loading="lazy" src="img-14.png"/>
+<img alt="Screen Shot 2019-08-06 at 1.17.46 PM.png" loading="lazy" src="img-14.png" width="1259" height="635"/>
 <br/>
 <br/>
 لنري أين يمكننا التعديل علي الصفحة ورؤية المتغيرات الناتجة .<br/>
 دعونا نقم بتغير رقم الصفحة 1 .</p>
 <br/>
-
-
-
 <pre dir="ltr"><code>http://testphp.vulnweb.com/listproducts.php?cat=1
 
 http://testphp.vulnweb.com/listproducts.php?cat=nakerah</code></pre>
-
 <p>
-
-<img alt="Screen Shot 2019-08-06 at 1.19.37 PM.png" loading="lazy" src="img-15.png"/>
+<img alt="Screen Shot 2019-08-06 at 1.19.37 PM.png" loading="lazy" src="img-15.png" width="1281" height="428"/>
  الكلمة تمت طباعتها كما هي .. لنجرب مرة اخري مع بعض اسطر الــHTML . </p>
 <br/>
-
-
-
 <pre dir="ltr"><code>http://testphp.vulnweb.com/listproducts.php?cat=&lt;h1&gt;nakerah&lt;/h1&gt;</code></pre>
-
 <p>
-
-<img alt="Screen Shot 2019-08-06 at 1.21.57 PM.png" loading="lazy" src="img-16.png"/>
+<img alt="Screen Shot 2019-08-06 at 1.21.57 PM.png" loading="lazy" src="img-16.png" width="1326" height="420"/>
  تم التطبيق بنجاح .. وعلي هذه الحالة قم بقياس جميع الأوضاع مثل وجود Filter  يحاول منع ادخال علامات مثل &lt;&gt;'/'() والعلامات الخاصة الاخرى قم بالتجربة مرارا مع فتح صفحة المصدر للكود لترى بعينك ما الذي تم تغييرة وما الذي تم عمل له Decode وكيف اقوم بتخطي هذا الـ Filter . الأمر يشبه كثيرا XSS التي سوف نقوم بشرحها لاحقا .<br/>
 </p>
 </main>
-
 <footer lang="en">
-  <a href="../../">HOME</a> • <a href="../../#articles">ARTICLES</a> • <a href="https://nakerah.net/community/resources/00-owasp_top10-introduction.265/">ORIGINAL ON NAKERAH</a>
+<a href="../../">HOME</a> • <a href="../../#articles">ARTICLES</a> • <a href="https://nakerah.net/community/resources/00-owasp_top10-introduction.265/">ORIGINAL ON NAKERAH</a>
 </footer>
-
 </body>
 </html>
